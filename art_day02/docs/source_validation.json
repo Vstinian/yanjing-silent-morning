@@ -1,0 +1,12 @@
+{
+  "passed": 6,
+  "checks": [
+    "15 asset roots and all animated pivot nodes exist in native library",
+    "Roof, gate roof and tower roof meshes are closed manifolds",
+    "All six branching piers retained in assembly",
+    "Three game cameras and overview present",
+    "41 art instances present; metric units retained",
+    "Four assembled renders present"
+  ],
+  "application_repository_tested": false
+}

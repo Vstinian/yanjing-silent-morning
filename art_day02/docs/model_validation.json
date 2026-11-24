@@ -1,0 +1,122 @@
+{
+  "date": "2026-11-24",
+  "assets": 15,
+  "checks": "GLB header, identity origin, expected pivot nodes, material colors and companion FBX",
+  "results": [
+    {
+      "id": "ENV_FLOOR_4M",
+      "rootAtOrigin": true,
+      "pivots": [],
+      "triangles": 312,
+      "bytes": 38288
+    },
+    {
+      "id": "ENV_WALL_4M",
+      "rootAtOrigin": true,
+      "pivots": [],
+      "triangles": 776,
+      "bytes": 91596
+    },
+    {
+      "id": "ENV_COLUMN_3M",
+      "rootAtOrigin": true,
+      "pivots": [],
+      "triangles": 912,
+      "bytes": 106904
+    },
+    {
+      "id": "ENV_STEP_4M",
+      "rootAtOrigin": true,
+      "pivots": [],
+      "triangles": 288,
+      "bytes": 34736
+    },
+    {
+      "id": "ENV_ROOF_5M",
+      "rootAtOrigin": true,
+      "pivots": [],
+      "triangles": 684,
+      "bytes": 70304
+    },
+    {
+      "id": "ENV_GATE_5M",
+      "rootAtOrigin": true,
+      "pivots": [
+        "DoorHinge_L",
+        "DoorHinge_R"
+      ],
+      "triangles": 3584,
+      "bytes": 414236
+    },
+    {
+      "id": "PROP_WINDWHEEL",
+      "rootAtOrigin": true,
+      "pivots": [
+        "Rotor_Pivot",
+        "Flag_Pivot"
+      ],
+      "triangles": 2180,
+      "bytes": 253384
+    },
+    {
+      "id": "PROP_BELL_SMALL",
+      "rootAtOrigin": true,
+      "pivots": [
+        "BellBody_Pivot"
+      ],
+      "triangles": 3508,
+      "bytes": 366492
+    },
+    {
+      "id": "PROP_STOP_PLATFORM",
+      "rootAtOrigin": true,
+      "pivots": [],
+      "triangles": 556,
+      "bytes": 64868
+    },
+    {
+      "id": "PROP_SIGN_WIND",
+      "rootAtOrigin": true,
+      "pivots": [],
+      "triangles": 900,
+      "bytes": 73248
+    },
+    {
+      "id": "PROP_SIGN_RING",
+      "rootAtOrigin": true,
+      "pivots": [],
+      "triangles": 548,
+      "bytes": 64108
+    },
+    {
+      "id": "PROP_SIGN_STOP",
+      "rootAtOrigin": true,
+      "pivots": [],
+      "triangles": 556,
+      "bytes": 65092
+    },
+    {
+      "id": "PROP_INK_BRIDGE",
+      "rootAtOrigin": true,
+      "pivots": [],
+      "triangles": 296,
+      "bytes": 36152
+    },
+    {
+      "id": "CHR_STONE_LION",
+      "rootAtOrigin": true,
+      "pivots": [],
+      "triangles": 6904,
+      "bytes": 545760
+    },
+    {
+      "id": "ENV_BELLTOWER",
+      "rootAtOrigin": true,
+      "pivots": [
+        "TowerBell_Pivot"
+      ],
+      "triangles": 7328,
+      "bytes": 816620
+    }
+  ]
+}

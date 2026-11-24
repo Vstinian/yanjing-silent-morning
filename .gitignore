@@ -1,0 +1,11 @@
+unity/Library/
+unity/Temp/
+unity/Logs/
+unity/Obj/
+unity/UserSettings/
+playable/
+validation/
+art_day02/Art_Day02_Delivery.zip
+*.log
+*.blend1
+.DS_Store

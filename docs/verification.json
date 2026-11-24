@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-24",
-  "method": "Node VM real-input-handler checks; not a replacement for browser screenshot review",
+  "date": "2026-11-25",
+  "method": "Node VM real-input-handler checks; model loading is validated separately",
   "passed": 19,
   "checks": [
     "CAM1 D screen direction OK",

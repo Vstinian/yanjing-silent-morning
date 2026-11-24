@@ -1,0 +1,688 @@
+{
+  "version": "art-day02-v1",
+  "date": "2026-11-24",
+  "units": "metres",
+  "export_coordinate": "glTF right handed, Y up; Blender source Z up; use explicit front_gltf vectors",
+  "palette": {
+    "wall": "#DF8B79",
+    "wood": "#A95D58",
+    "floor": "#ECC3AD",
+    "stone": "#DCD3BE",
+    "roof": "#658891",
+    "ink": "#293747",
+    "paper": "#FFF4DB",
+    "accent": "#D95756",
+    "gold": "#D8B368",
+    "wind": "#88B5AC",
+    "stop": "#8495B8",
+    "sky": "#83CFD1"
+  },
+  "assets": [
+    {
+      "id": "ENV_FLOOR_4M",
+      "file_glb": "models/ENV_FLOOR_4M.glb",
+      "file_fbx": "models/ENV_FLOOR_4M.fbx",
+      "pivot": "top-surface centre",
+      "bounds_blender": {
+        "min": [
+          -2,
+          -2,
+          -0.4000000059604645
+        ],
+        "max": [
+          2,
+          2,
+          0
+        ]
+      },
+      "dimensions_unity": [
+        4,
+        0.4000000059604645,
+        4
+      ],
+      "triangle_count_mesh_only": 44,
+      "animated_parts": [],
+      "notes": "4m grid; top surface Z=0",
+      "up_gltf": [
+        0,
+        1,
+        0
+      ],
+      "front_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "ENV_WALL_4M",
+      "file_glb": "models/ENV_WALL_4M.glb",
+      "file_fbx": "models/ENV_WALL_4M.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -2.0399999618530273,
+          -0.2199999988079071,
+          0
+        ],
+        "max": [
+          2.0399999618530273,
+          0.2199999988079071,
+          3.0999999046325684
+        ]
+      },
+      "dimensions_unity": [
+        4.079999923706055,
+        3.0999999046325684,
+        0.4399999976158142
+      ],
+      "triangle_count_mesh_only": 132,
+      "animated_parts": [],
+      "notes": "Repeatable 4m wall; cracks kept sparse",
+      "up_gltf": [
+        0,
+        1,
+        0
+      ],
+      "front_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "ENV_COLUMN_3M",
+      "file_glb": "models/ENV_COLUMN_3M.glb",
+      "file_fbx": "models/ENV_COLUMN_3M.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -0.3600006103515625,
+          -0.36000001430511475,
+          0
+        ],
+        "max": [
+          0.3600006103515625,
+          0.36000001430511475,
+          3.0350000858306885
+        ]
+      },
+      "dimensions_unity": [
+        0.720001220703125,
+        3.0350000858306885,
+        0.7200000286102295
+      ],
+      "triangle_count_mesh_only": 164,
+      "animated_parts": [],
+      "notes": "",
+      "up_gltf": [
+        0,
+        1,
+        0
+      ],
+      "front_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "ENV_STEP_4M",
+      "file_glb": "models/ENV_STEP_4M.glb",
+      "file_fbx": "models/ENV_STEP_4M.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -2,
+          -0.30000001192092896,
+          0
+        ],
+        "max": [
+          2,
+          0.30000001192092896,
+          0.20000000298023224
+        ]
+      },
+      "dimensions_unity": [
+        4,
+        0.20000000298023224,
+        0.6000000238418579
+      ],
+      "triangle_count_mesh_only": 44,
+      "animated_parts": [],
+      "notes": "Top rises 0.2m; collision is a simple box",
+      "up_gltf": [
+        0,
+        1,
+        0
+      ],
+      "front_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "ENV_ROOF_5M",
+      "file_glb": "models/ENV_ROOF_5M.glb",
+      "file_fbx": "models/ENV_ROOF_5M.fbx",
+      "pivot": "attachment plane centre",
+      "bounds_blender": {
+        "min": [
+          -2.5,
+          -1.3000001907348633,
+          0.06499999761581421
+        ],
+        "max": [
+          2.5,
+          1.3000001907348633,
+          1.065000057220459
+        ]
+      },
+      "dimensions_unity": [
+        5,
+        1.0000000596046448,
+        2.6000003814697266
+      ],
+      "triangle_count_mesh_only": 80,
+      "animated_parts": [],
+      "notes": "Closed solid roof; sparse seams; 5m x 2.4m",
+      "up_gltf": [
+        0,
+        1,
+        0
+      ],
+      "front_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "ENV_GATE_5M",
+      "file_glb": "models/ENV_GATE_5M.glb",
+      "file_fbx": "models/ENV_GATE_5M.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -3.6500000953674316,
+          -1.3000001907348633,
+          0
+        ],
+        "max": [
+          3.6499996185302734,
+          1.3000001907348633,
+          4.615000247955322
+        ]
+      },
+      "dimensions_unity": [
+        7.299999713897705,
+        4.615000247955322,
+        2.6000003814697266
+      ],
+      "triangle_count_mesh_only": 628,
+      "animated_parts": [
+        {
+          "node": "DoorHinge_L",
+          "axis_unity": "+Y",
+          "usage": "Swing 0 to ±90 degrees; model local side hinges",
+          "pivot_blender": [
+            -2.48,
+            -0.05,
+            0
+          ],
+          "pivot_gltf": [
+            -2.48,
+            0,
+            0.05
+          ],
+          "axis_gltf": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "node": "DoorHinge_R",
+          "axis_unity": "+Y",
+          "usage": "Swing 0 to ±90 degrees; model local side hinges",
+          "pivot_blender": [
+            2.48,
+            -0.05,
+            0
+          ],
+          "pivot_gltf": [
+            2.48,
+            0,
+            0.05
+          ],
+          "axis_gltf": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "notes": "5m clear opening; two independently hinged doors",
+      "up_gltf": [
+        0,
+        1,
+        0
+      ],
+      "front_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "PROP_WINDWHEEL",
+      "file_glb": "models/PROP_WINDWHEEL.glb",
+      "file_fbx": "models/PROP_WINDWHEEL.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -1.1950016021728516,
+          -0.8999996185302734,
+          0
+        ],
+        "max": [
+          2.3199996948242188,
+          0.8999996185302734,
+          3.995000123977661
+        ]
+      },
+      "dimensions_unity": [
+        3.5150012969970703,
+        3.995000123977661,
+        1.7999992370605469
+      ],
+      "triangle_count_mesh_only": 536,
+      "animated_parts": [
+        {
+          "node": "Rotor_Pivot",
+          "axis_unity": "+Z",
+          "usage": "Continuous rotation, 45–70 degrees/sec",
+          "pivot_blender": [
+            0,
+            -0.16,
+            2.8
+          ],
+          "pivot_gltf": [
+            0,
+            2.8,
+            0.16
+          ],
+          "axis_gltf": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "node": "Flag_Pivot",
+          "axis_unity": "+Y",
+          "usage": "Optional small sway, no cloth simulation",
+          "pivot_blender": [
+            1.2,
+            0,
+            3.2
+          ],
+          "pivot_gltf": [
+            1.2,
+            3.2,
+            0
+          ],
+          "axis_gltf": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "notes": "Rotor pivot at 2.8m; rotate around exported Z axis",
+      "up_gltf": [
+        0,
+        1,
+        0
+      ],
+      "front_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "PROP_BELL_SMALL",
+      "file_glb": "models/PROP_BELL_SMALL.glb",
+      "file_fbx": "models/PROP_BELL_SMALL.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -1.1749992370605469,
+          -0.6649999618530273,
+          0
+        ],
+        "max": [
+          1.1749992370605469,
+          0.6649999618530273,
+          3.009999990463257
+        ]
+      },
+      "dimensions_unity": [
+        2.3499984741210938,
+        3.009999990463257,
+        1.3299999237060547
+      ],
+      "triangle_count_mesh_only": 910,
+      "animated_parts": [
+        {
+          "node": "BellBody_Pivot",
+          "axis_unity": "+X",
+          "usage": "Damped ±8 degree swing",
+          "pivot_blender": [
+            0,
+            0,
+            2.73
+          ],
+          "pivot_gltf": [
+            0,
+            2.73,
+            0
+          ],
+          "axis_gltf": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "notes": "BellBody_Pivot at suspension, includes rim and clapper",
+      "up_gltf": [
+        0,
+        1,
+        0
+      ],
+      "front_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "PROP_STOP_PLATFORM",
+      "file_glb": "models/PROP_STOP_PLATFORM.glb",
+      "file_fbx": "models/PROP_STOP_PLATFORM.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -1.2000000476837158,
+          -1.2000007629394531,
+          0
+        ],
+        "max": [
+          1.2000000476837158,
+          1.2000007629394531,
+          0.3400000035762787
+        ]
+      },
+      "dimensions_unity": [
+        2.4000000953674316,
+        0.3400000035762787,
+        2.4000015258789062
+      ],
+      "triangle_count_mesh_only": 88,
+      "animated_parts": [],
+      "notes": "The stop symbol faces the approach; no moving parts",
+      "up_gltf": [
+        0,
+        1,
+        0
+      ],
+      "front_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "PROP_SIGN_WIND",
+      "file_glb": "models/PROP_SIGN_WIND.glb",
+      "file_fbx": "models/PROP_SIGN_WIND.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -0.625,
+          -0.09000015258789062,
+          0
+        ],
+        "max": [
+          0.625,
+          0.05999946594238281,
+          2.4000000953674316
+        ]
+      },
+      "dimensions_unity": [
+        1.25,
+        2.4000000953674316,
+        0.14999961853027344
+      ],
+      "triangle_count_mesh_only": 88,
+      "animated_parts": [],
+      "notes": "Original symbol; front is export -Z",
+      "up_gltf": [
+        0,
+        1,
+        0
+      ],
+      "front_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "PROP_SIGN_RING",
+      "file_glb": "models/PROP_SIGN_RING.glb",
+      "file_fbx": "models/PROP_SIGN_RING.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -0.625,
+          -0.09000015258789062,
+          0
+        ],
+        "max": [
+          0.625,
+          0.05999946594238281,
+          2.4000000953674316
+        ]
+      },
+      "dimensions_unity": [
+        1.25,
+        2.4000000953674316,
+        0.14999961853027344
+      ],
+      "triangle_count_mesh_only": 88,
+      "animated_parts": [],
+      "notes": "Original symbol; front is export -Z",
+      "up_gltf": [
+        0,
+        1,
+        0
+      ],
+      "front_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "PROP_SIGN_STOP",
+      "file_glb": "models/PROP_SIGN_STOP.glb",
+      "file_fbx": "models/PROP_SIGN_STOP.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -0.625,
+          -0.09000015258789062,
+          0
+        ],
+        "max": [
+          0.625,
+          0.05999946594238281,
+          2.4000000953674316
+        ]
+      },
+      "dimensions_unity": [
+        1.25,
+        2.4000000953674316,
+        0.14999961853027344
+      ],
+      "triangle_count_mesh_only": 88,
+      "animated_parts": [],
+      "notes": "Original symbol; front is export -Z",
+      "up_gltf": [
+        0,
+        1,
+        0
+      ],
+      "front_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "PROP_INK_BRIDGE",
+      "file_glb": "models/PROP_INK_BRIDGE.glb",
+      "file_fbx": "models/PROP_INK_BRIDGE.fbx",
+      "pivot": "top-surface centre",
+      "bounds_blender": {
+        "min": [
+          -1,
+          -1.5,
+          -0.20000000298023224
+        ],
+        "max": [
+          1,
+          1.5,
+          0
+        ]
+      },
+      "dimensions_unity": [
+        2,
+        0.20000000298023224,
+        3
+      ],
+      "triangle_count_mesh_only": 44,
+      "animated_parts": [],
+      "notes": "2m wide x 3m long; visual only, use a box collider",
+      "up_gltf": [
+        0,
+        1,
+        0
+      ],
+      "front_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "CHR_STONE_LION",
+      "file_glb": "models/CHR_STONE_LION.glb",
+      "file_fbx": "models/CHR_STONE_LION.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -0.5,
+          -0.6682586669921875,
+          0
+        ],
+        "max": [
+          0.5109996795654297,
+          0.8549995422363281,
+          1.5875393152236938
+        ]
+      },
+      "dimensions_unity": [
+        1.0109996795654297,
+        1.5875393152236938,
+        1.5232582092285156
+      ],
+      "triangle_count_mesh_only": 5852,
+      "animated_parts": [],
+      "notes": "Scale variant for cub; animate root translation with 1cm body bob",
+      "up_gltf": [
+        0,
+        1,
+        0
+      ],
+      "front_gltf": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "ENV_BELLTOWER",
+      "file_glb": "models/ENV_BELLTOWER.glb",
+      "file_fbx": "models/ENV_BELLTOWER.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -4.5,
+          -4.5,
+          0
+        ],
+        "max": [
+          4.5,
+          4.349998474121094,
+          6.664999961853027
+        ]
+      },
+      "dimensions_unity": [
+        9,
+        6.664999961853027,
+        8.849998474121094
+      ],
+      "triangle_count_mesh_only": 1462,
+      "animated_parts": [
+        {
+          "node": "TowerBell_Pivot",
+          "axis_unity": "+X",
+          "usage": "Single gentle strike response",
+          "pivot_blender": [
+            0,
+            0,
+            4.3
+          ],
+          "pivot_gltf": [
+            0,
+            4.3,
+            0
+          ],
+          "axis_gltf": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "notes": "Complete silhouette assembly; collision supplied by level",
+      "up_gltf": [
+        0,
+        1,
+        0
+      ],
+      "front_gltf": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "source": "source/Yanjing_Art_Day02_Library.blend",
+  "integration_status": "Integrated into the Unity scene and browser gameplay preview on 2026-11-25; native build and runtime regression passed."
+}

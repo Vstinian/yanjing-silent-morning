@@ -1,0 +1,47 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
+using System;
+using System.IO;
+using System.Collections.Generic;
+using System.Linq;
+
+public static class BuildDay02 {
+ [Serializable]public class Placement {public string id,asset;public float[]position_unity,scale_blender;public float rotation_blender_z;}
+ [Serializable]public class PlacementFile {public Placement[]placements;}
+ const string Base="Assets/ArtDay02/";
+ static Dictionary<string,Material> materials=new Dictionary<string,Material>();
+ static Dictionary<string,string> palette=new Dictionary<string,string>{{"wall","#DF8B79"},{"wood","#A95D58"},{"floor","#ECC3AD"},{"stone","#DCD3BE"},{"roof","#658891"},{"ink","#293747"},{"paper","#FFF4DB"},{"accent","#D95756"},{"gold","#D8B368"},{"wind","#88B5AC"},{"stop","#8495B8"}};
+ static Material Surface(Material imported){string key=palette.Keys.FirstOrDefault(k=>imported.name.Contains("MAT_"+k))??"stone";if(materials.ContainsKey(key))return materials[key];var shader=Shader.Find("Yanjing/Day02Surface");if(!shader)throw new Exception("Day02Surface shader not found");var m=new Material(shader){name="Day02_"+key};Color c;ColorUtility.TryParseHtmlString(palette[key],out c);m.color=c;m.SetFloat("_InkOnly",key=="ink"?1:0);AssetDatabase.CreateAsset(m,Base+"Generated/Materials/"+m.name+".mat");materials[key]=m;return m;}
+ static Transform Find(Transform parent,string name){return parent.GetComponentsInChildren<Transform>(true).FirstOrDefault(t=>t.name==name);}
+ static void DisableOldVisual(Transform root){if(!root)return;foreach(var r in root.GetComponentsInChildren<Renderer>(true))r.enabled=false;}
+ static GameObject CreatePrefab(string id){var source=AssetDatabase.LoadAssetAtPath<GameObject>(Base+"Models/"+id+".fbx");if(!source)throw new Exception("Model import missing "+id);var root=new GameObject(id);var model=(GameObject)PrefabUtility.InstantiatePrefab(source);model.name="Model";model.transform.SetParent(root.transform,false);
+  foreach(var c in root.GetComponentsInChildren<Collider>(true))UnityEngine.Object.DestroyImmediate(c);
+  foreach(var r in root.GetComponentsInChildren<Renderer>(true)){r.sharedMaterials=r.sharedMaterials.Select(Surface).ToArray();}
+  if(id=="CHR_STONE_LION"){var nose=Find(model.transform,"Nose");if(nose&&root.transform.InverseTransformPoint(nose.GetComponent<Renderer>().bounds.center).z<0)model.transform.localRotation=Quaternion.Euler(0,180,0);}
+  if(id.StartsWith("PROP_SIGN")){var symbol=model.GetComponentsInChildren<Renderer>(true).FirstOrDefault(r=>r.name.StartsWith("Symbol_"));if(symbol&&root.transform.InverseTransformPoint(symbol.bounds.center).z>0)model.transform.localRotation=Quaternion.Euler(0,180,0);}
+  var prefab=PrefabUtility.SaveAsPrefabAsset(root,Base+"Generated/Prefabs/"+id+".prefab");UnityEngine.Object.DestroyImmediate(root);return prefab;
+ }
+ [MenuItem("Yanjing/Build Day 02 scene")]
+ public static void Generate(){GenerateScene();}
+ public static void GenerateAndBuild(){GenerateScene();Capture();string output=Path.GetFullPath(Path.Combine(Application.dataPath,"../../playable/Yanjing_Day02.exe"));Directory.CreateDirectory(Path.GetDirectoryName(output));var r=BuildPipeline.BuildPlayer(EditorBuildSettings.scenes,output,BuildTarget.StandaloneWindows64,BuildOptions.Development);if(r.summary.result!=UnityEditor.Build.Reporting.BuildResult.Succeeded)throw new Exception("Build failed: "+r.summary.result);Debug.Log("DAY02_BUILD_SUCCESS "+output);}
+ public static void GenerateScene(){
+  Directory.CreateDirectory(Base+"Generated/Materials");Directory.CreateDirectory(Base+"Generated/Prefabs");materials.Clear();BuildDay01.CreateSceneOnly();
+  var logic=UnityEngine.Object.FindFirstObjectByType<Day01Controller>();var layout=JsonUtility.FromJson<BuildDay01.Data>(File.ReadAllText("Assets/ArtDay01/layout.json"));var placements=JsonUtility.FromJson<PlacementFile>(File.ReadAllText(Base+"scene_placements.json")).placements;
+  var legacy=GameObject.Find("YANJING_DAY01").transform;
+  foreach(var item in layout.objects){bool keep=item.id.Contains("Floor")||item.id.Contains("Pier")||item.id.Contains("Parapet")||item.node||item.id=="GATE03_Door"||item.id=="STOP01_Track"||item.id.StartsWith("LANTERN")||item.id=="RELIEF03_Board";if(!keep)DisableOldVisual(Find(legacy,item.id));}
+  var artRoot=new GameObject("DAY02_ART");var prefabs=new Dictionary<string,GameObject>();var visuals=new Dictionary<string,GameObject>();
+  foreach(string id in placements.Select(p=>p.asset).Distinct())prefabs[id]=CreatePrefab(id);
+  foreach(var p in placements){var visual=(GameObject)PrefabUtility.InstantiatePrefab(prefabs[p.asset]);visual.name="Visual_"+p.id;visual.transform.SetParent(artRoot.transform,false);visual.transform.position=new Vector3(p.position_unity[0],p.position_unity[1],p.position_unity[2]);visual.transform.rotation=Quaternion.Euler(0,-p.rotation_blender_z*Mathf.Rad2Deg,0);visual.transform.localScale=new Vector3(p.scale_blender[0],p.scale_blender[2],p.scale_blender[1]);
+   Transform host=null;if(p.id.StartsWith("P01_BRIDGE")||p.id.StartsWith("P03_BRIDGE"))host=GameObject.Find("BRIDGES").transform.Find(p.id);else if(p.id=="LION03"||p.id=="CUB01")host=Find(legacy,p.id);if(host)visual.transform.SetParent(host,true);visuals[p.id]=visual;
+  }
+  logic.cameras[2].transform.position=new Vector3(23,15,18);logic.cameras[2].transform.LookAt(new Vector3(0,1.6f,44));
+  var driver=artRoot.AddComponent<Day02ArtDriver>();driver.logic=logic;driver.windRotor=Find(visuals["WIND01"].transform,"Rotor_Pivot");driver.windFlag=Find(visuals["WIND01"].transform,"Flag_Pivot");driver.bellPivot=Find(visuals["BELL01"].transform,"BellBody_Pivot");driver.towerBell=Find(visuals["TOWER03"].transform,"TowerBell_Pivot");driver.lionVisual=visuals["LION03"].transform;driver.cubLogical=Find(legacy,"CUB01");
+  driver.alwaysOpenHinges=new[]{"SC01_EntryFrame","SC01_ExitFrame"}.SelectMany(id=>new[]{Find(visuals[id].transform,"DoorHinge_L"),Find(visuals[id].transform,"DoorHinge_R")}).ToArray();driver.courtHinges=new[]{Find(visuals["SC02_ExitGate"].transform,"DoorHinge_L"),Find(visuals["SC02_ExitGate"].transform,"DoorHinge_R")};driver.finalCameraCutaway=visuals.Where(k=>k.Key=="SC02_ExitGate"||k.Key.StartsWith("SC02_BackWall")||k.Key.StartsWith("SC03_SideWall_13")).Select(k=>k.Value).ToArray();driver.artRenderers=artRoot.GetComponentsInChildren<Renderer>(true);
+  logic.Initialize();driver.Initialize();driver.Apply(0,0);legacy.gameObject.AddComponent<Day02Acceptance>();
+  string scenePath="Assets/Scenes/Day02_Yanjing.unity";EditorSceneManager.SaveScene(SceneManager.GetActiveScene(),scenePath);EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(scenePath,true)};PlayerSettings.productName="Yanjing Silent Morning";QualitySettings.antiAliasing=4;AssetDatabase.SaveAssets();Validate(visuals,logic,driver);Debug.Log("DAY02_SCENE_READY "+visuals.Count+" visual instances; "+prefabs.Count+" model prefabs");
+ }
+ static void Validate(Dictionary<string,GameObject> visuals,Day01Controller logic,Day02ArtDriver driver){if(visuals.Count!=41)throw new Exception("Expected 41 visuals");if(!driver.windRotor||!driver.bellPivot||!driver.towerBell||driver.courtHinges.Any(h=>!h))throw new Exception("Missing animated nodes");var bridges=GameObject.Find("BRIDGES").transform;foreach(Transform b in bridges){if(b.gameObject.activeSelf)throw new Exception("Bridge must initially be hidden");if(!b.GetComponent<Collider>()||b.GetComponentsInChildren<Renderer>(true).Length<2)throw new Exception("Bridge host lost collision or model");}if(visuals["LION03"].transform.parent.name!="LION03")throw new Exception("Lion not bound to path root");}
+ static void Capture(){var logic=UnityEngine.Object.FindFirstObjectByType<Day01Controller>();var art=UnityEngine.Object.FindFirstObjectByType<Day02ArtDriver>();string folder=Path.GetFullPath(Path.Combine(Application.dataPath,"../../validation/unity"));Directory.CreateDirectory(folder);for(int i=0;i<logic.cameras.Length;i++){logic.InspectCamera(i);art.Apply(0,0);Camera cam=logic.cameras[i];var rt=new RenderTexture(1600,1000,24){antiAliasing=4};cam.targetTexture=rt;cam.Render();RenderTexture.active=rt;var tex=new Texture2D(1600,1000,TextureFormat.RGB24,false);tex.ReadPixels(new Rect(0,0,1600,1000),0,0);tex.Apply();File.WriteAllBytes(Path.Combine(folder,cam.name+".png"),tex.EncodeToPNG());RenderTexture.active=null;cam.targetTexture=null;UnityEngine.Object.DestroyImmediate(rt);UnityEngine.Object.DestroyImmediate(tex);}logic.InspectCamera(0);art.Apply(0,0);}
+}

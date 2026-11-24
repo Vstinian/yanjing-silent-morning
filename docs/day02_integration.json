@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-25",
+  "branch": "codex/art-day02",
+  "baseCommit": "803fc2b",
+  "repository": "https://github.com/Vstinian/yanjing-silent-morning.git",
+  "engine": "Unity 6000.0.53f1",
+  "scene": "unity/Assets/Scenes/Day02_Yanjing.unity",
+  "visualInstances": 41,
+  "usedModelPrefabs": 11,
+  "providedModels": 15,
+  "unityBuild": "passed",
+  "unityRuntime": "passed",
+  "runtimeChecks": [
+    "door hinge rest rotation",
+    "bridge creation",
+    "wind and bell activation",
+    "wrong-route return",
+    "reset while moving",
+    "ring route completion"
+  ],
+  "browserInputChecks": 19,
+  "browserArtChecks": 8,
+  "browserBaselineArtDrawCalls": 179
+}

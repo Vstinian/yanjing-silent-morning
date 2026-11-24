@@ -1,0 +1,10 @@
+﻿{
+    "actualProgramRepositoryTested":  false,
+    "fixture":  "C:\\Users\\Administrator\\AppData\\Local\\Temp\\yanjing-art-day02-check-b0a6e63438794a93b7c2146f8df2946e",
+    "checks":  [
+                   "Recognised isolated web project",
+                   "Copied models and canonical layout",
+                   "Refused existing destination"
+               ],
+    "passed":  true
+}
