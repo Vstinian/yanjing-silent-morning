@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-24",
+  "method": "Node VM real-input-handler checks; not a replacement for browser screenshot review",
+  "passed": 19,
+  "checks": [
+    "CAM1 D screen direction OK",
+    "CAM1 A screen direction OK",
+    "CAM1 W screen direction OK",
+    "CAM1 S screen direction OK",
+    "CAM2 D screen direction OK",
+    "CAM2 A screen direction OK",
+    "CAM2 W screen direction OK",
+    "CAM2 S screen direction OK",
+    "CAM3 D screen direction OK",
+    "CAM3 A screen direction OK",
+    "CAM3 W screen direction OK",
+    "CAM3 S screen direction OK",
+    "P01 legal drawn bridge OK",
+    "P02 explains the two-object goal on entry OK",
+    "P02 circle wakes both objects OK",
+    "P02 small beast demonstrates stopping OK",
+    "P03 wind route returns without completing OK",
+    "P03 reset cancels moving lion OK",
+    "P03 ring route opens final gate OK"
+  ]
+}

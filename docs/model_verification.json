@@ -1,0 +1,12 @@
+{
+  "passed": 6,
+  "checks": [
+    "112 named geometry objects match canonical layout positions",
+    "4 editable orthographic cameras match layout",
+    "Scene uses metric units",
+    "Editable toon shader nodes retained in source blend",
+    "7 rendered camera images exist",
+    "GLB and FBX exports exist"
+  ],
+  "note": "Source file validation; does not certify Unity compilation."
+}
