@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-26",
+  "version": "concept-v3-remodel",
+  "branch": "codex/art-v3-gate",
+  "providedModels": 15,
+  "usedModelPrefabs": 11,
+  "sceneInstances": 45,
+  "gateHeightMetres": 15.326,
+  "clearPassageMetres": 5,
+  "gateTriangles": 62556,
+  "build": "Unity 6000.0.53f1 Windows development player passed",
+  "runtime": "Camera masks, upright open door leaves, decorative collision isolation, mechanism framing, bridge, wind, bell, wrong route, moving reset and ring completion passed",
+  "browserChecks": 7,
+  "rendererChecks": 8,
+  "nativeSourceChecks": 6,
+  "baselineArtDrawCalls": 109,
+  "firstPlayDurationMeasured": false
+}

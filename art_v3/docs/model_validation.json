@@ -1,0 +1,172 @@
+{
+  "date": "2026-11-26",
+  "assets": 15,
+  "checks": "Only expected root exported, origin, original animation pivots, nonzero material colors, GLB/FBX pairs",
+  "results": [
+    {
+      "id": "ENV_FLOOR_4M",
+      "triangles": 1540,
+      "bytes": 76420,
+      "dimensions": [
+        4.019999980926514,
+        0.3399999840185046,
+        4.019999980926514
+      ],
+      "renderers": 3
+    },
+    {
+      "id": "ENV_WALL_4M",
+      "triangles": 5380,
+      "bytes": 255736,
+      "dimensions": [
+        4.039999961853027,
+        6.320000171661377,
+        0.8020000457763672
+      ],
+      "renderers": 4
+    },
+    {
+      "id": "ENV_COLUMN_3M",
+      "triangles": 8572,
+      "bytes": 280772,
+      "dimensions": [
+        0.6917694211006165,
+        3.0619999952614307,
+        0.6917694211006165
+      ],
+      "renderers": 5
+    },
+    {
+      "id": "ENV_STEP_4M",
+      "triangles": 1548,
+      "bytes": 76764,
+      "dimensions": [
+        4.01200008392334,
+        0.22499998845160007,
+        0.6220000088214874
+      ],
+      "renderers": 2
+    },
+    {
+      "id": "ENV_ROOF_5M",
+      "triangles": 2772,
+      "bytes": 119520,
+      "dimensions": [
+        5.155005931854248,
+        1.5761775225400925,
+        2.904841423034668
+      ],
+      "renderers": 3
+    },
+    {
+      "id": "ENV_GATE_5M",
+      "triangles": 62556,
+      "bytes": 2737152,
+      "dimensions": [
+        10.852000713348389,
+        15.326177660375834,
+        4.856161117553711
+      ],
+      "renderers": 12
+    },
+    {
+      "id": "PROP_WINDWHEEL",
+      "triangles": 3568,
+      "bytes": 189840,
+      "dimensions": [
+        3.5240001678466797,
+        4.004000275395811,
+        1.8088270425796509
+      ],
+      "renderers": 8
+    },
+    {
+      "id": "PROP_BELL_SMALL",
+      "triangles": 4896,
+      "bytes": 262572,
+      "dimensions": [
+        2.3589999675750732,
+        3.018999903462827,
+        1.3389230966567993
+      ],
+      "renderers": 6
+    },
+    {
+      "id": "PROP_STOP_PLATFORM",
+      "triangles": 1944,
+      "bytes": 97544,
+      "dimensions": [
+        2.4090001583099365,
+        0.3714999845251441,
+        2.4090001583099365
+      ],
+      "renderers": 3
+    },
+    {
+      "id": "PROP_SIGN_WIND",
+      "triangles": 2288,
+      "bytes": 107092,
+      "dimensions": [
+        1.2589999437332153,
+        2.409000008367002,
+        0.19050001353025436
+      ],
+      "renderers": 4
+    },
+    {
+      "id": "PROP_SIGN_RING",
+      "triangles": 1936,
+      "bytes": 97940,
+      "dimensions": [
+        1.2589999437332153,
+        2.409000008367002,
+        0.19049999862909317
+      ],
+      "renderers": 4
+    },
+    {
+      "id": "PROP_SIGN_STOP",
+      "triangles": 1944,
+      "bytes": 99096,
+      "dimensions": [
+        1.2589999437332153,
+        2.409000008367002,
+        0.19049999862909317
+      ],
+      "renderers": 5
+    },
+    {
+      "id": "PROP_INK_BRIDGE",
+      "triangles": 1684,
+      "bytes": 84076,
+      "dimensions": [
+        2.009000062942505,
+        0.22450000792741776,
+        3.009000062942505
+      ],
+      "renderers": 2
+    },
+    {
+      "id": "CHR_STONE_LION",
+      "triangles": 8292,
+      "bytes": 546692,
+      "dimensions": [
+        1.015500009059906,
+        1.5920393159613013,
+        1.5232587456703186
+      ],
+      "renderers": 4
+    },
+    {
+      "id": "ENV_BELLTOWER",
+      "triangles": 25624,
+      "bytes": 1211044,
+      "dimensions": [
+        9.359046936035156,
+        10.242177735082805,
+        7.7990562915802
+      ],
+      "renderers": 7
+    }
+  ]
+}

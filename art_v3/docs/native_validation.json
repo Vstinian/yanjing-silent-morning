@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-26",
+  "passed": 6,
+  "checks": [
+    "All 15 native asset roots and expected animation pivots are present",
+    "Gate geometry has monumental height above 14m and a 5m clear passage",
+    "Ray checks confirm a real empty passage and solid masonry above the arch",
+    "Fine local hatching is exported mesh geometry, not a flat image",
+    "Both gate hinge pivots retain the original +/-2.48m spacing",
+    "Floor top pivot remains on the gameplay ground plane"
+  ]
+}

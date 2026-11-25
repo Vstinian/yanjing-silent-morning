@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-26",
+  "passed": 8,
+  "checks": [
+    "11 used GLB assets decode into actual vertex/index buffers",
+    "Four expected animated groups retained",
+    "Finite animated and reflected model matrices",
+    "Static draw calls remain below 500",
+    "Built bridge adds actual model draw calls",
+    "Camera cutaway removes foreground art",
+    "Completion and combined feedback render",
+    "Original floor retained while gate visual is replaced"
+  ],
+  "baselineDrawCalls": 109
+}

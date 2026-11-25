@@ -1,10 +1,18 @@
 # 神笔绘燕京：无声之晨
 
-第二天美术已接入Unity工程和浏览器交互预览。
+当前版本：**V3 高城门与精细排线建模**，按确认的城门设计图更新建筑。
 
-- Unity：用6000.0.53f1打开`unity/`，运行`Assets/Scenes/Day02_Yanjing.unity`。
-- 浏览器：运行`node server.cjs 4176`，打开http://127.0.0.1:4176/preview.html 。
-- 全部美术：`art_day02/`；实际模型检视：`art_day02/viewer.html`。
-- 验证与交接：[第二天接入说明](docs/DAY02_INTEGRATION.md)、[Word验收文档](docs/第二天美术接入验收.docx)。
+- Unity 6000.0.53f1 工程：`unity/`，默认场景 `Assets/Scenes/ArtV3_Yanjing.unity`。
+- 网页游戏：根目录运行 `node server.cjs 4176`，访问 http://127.0.0.1:4176/preview.html。
+- 模型查看器：http://127.0.0.1:4176/art_v3/viewer.html，可旋转、缩放、演示门扇。
+- 模型与 Blender 源文件：`art_v3/`。
+- 完整交接：`docs/V3建模交接.txt`。
+- 构建与回归结果：`docs/v3_integration.json`。
 
-[原始第一天记录](docs/README.md)保留作历史参考。
+城门、城墙和钟楼重新建模；机关与石兽统一材质。角色仍使用占位模型。原有绘桥、画圈、分支路线与碰撞逻辑保留。
+
+编辑器菜单 **Yanjing → Build V3 remodeled scene** 可重建场景。命令行方法 `BuildArtV3.GenerateAndBuild` 构建 Windows 包；生成的 `playable/Yanjing_ArtV3.exe` 使用 `-batchmode -artAcceptance` 运行回归。
+
+程序验证：19项输入/状态、8项渲染、15组模型、6项原生源文件与7项实际浏览器检查通过；Unity运行包验证通过。体验时长尚未重新测定。
+
+Day 01/02 的模型源文件和场景保留，历史说明位于对应目录。

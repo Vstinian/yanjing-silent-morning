@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Day02_Yanjing.unity
-    guid: e389dcb8ad131dc4a9d3e7ca4cfd8286
+    path: Assets/Scenes/ArtV3_Yanjing.unity
+    guid: afcf838298e80bf4b84c6ad633410c06
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
