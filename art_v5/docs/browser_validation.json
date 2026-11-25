@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-26",
+  "passed": 9,
+  "checks": [
+    "All three authored plates and rock texture load",
+    "Correct registered plate follows stage camera changes",
+    "Actual WebGL game shader compiles and renders",
+    "Bridge succeeds with real mouse-drag input",
+    "Wind and bell succeed with real circle input",
+    "Ring route completes in actual browser simulation",
+    "All four fixed cameras render",
+    "Model viewer decodes and renders detailed GLB",
+    "No browser exceptions or WebGL errors"
+  ],
+  "screenshots": [
+    "BROWSER_CAM01_ENTRY.png",
+    "BROWSER_CAM02_COURT.png",
+    "BROWSER_CAM02_OPEN.png",
+    "BROWSER_CAM03_BELL.png",
+    "BROWSER_COMPLETE.png",
+    "BROWSER_MODEL_GATE.png",
+    "BROWSER_OVERVIEW.png"
+  ]
+}

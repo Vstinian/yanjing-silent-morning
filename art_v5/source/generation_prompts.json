@@ -1,0 +1,12 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "mode": "reference-guided edit and texture generation",
+  "note": "Normalized final prompt specifications; structural correction edits are listed explicitly.",
+  "reference": "references/approved_mountain_city.png",
+  "assets": [
+    {"file": "backgrounds/stage01_city.png", "prompt": "Repaint the registered camera-1 background-only guide to match the user-approved finely inked Chinese mountain city. Keep Gate A at left, the single crenellated arch bridge toward Gate B, warm ivory masonry, dusty peach intrados, small faded vermilion columns and slate roofs. Replace bare low-poly facets with layered blue-grey cliff terraces, narrow stairs, fissures, fine hatching and sparse warm strata. No gameplay foreground, characters, UI, text or watermark. Use the same orthographic projected axes as the camera guide."},
+    {"file": "backgrounds/stage02_city.png", "prompt": "Create the stage-2 continuation of the same city from camera 2. Preserve the registered positions and identities of Gate A, Gate B and their bridge. Match stage-1 colors, daylight and fine line scale; continue the cliff terraces and wall walks. Structural correction: remove the added intermediate tower and pier so that the bridge is one continuous long arch between Gate A and Gate B, matching the actual structural guide. No foreground gameplay objects, UI or text."},
+    {"file": "backgrounds/stage03_city.png", "prompt": "Continue into the bell-courtyard camera of the same mountain city. The same arch bridge is cropped at upper left; the right side continues the existing blue-grey terrace city with narrow ledge paths and small traditional gate pavilions. Match stage-1 palette, structural ink detail, light and orthographic camera axes. Grounding correction: support the upper-left small gate platform on a cliff ledge, and seat the main bridge pier on an integrated stone footing and mountain shoulder. No gameplay bell tower, UI, text or watermark."},
+    {"file": "textures/cliff_ink.png", "prompt": "Seamless square flat cliff albedo material in muted sage-grey limestone matching the approved foreground. Extremely fine blue-grey ink fissures, sparse contour hatching, broken pale sediment seams and quiet flat fields. Straight-on and evenly unlit for UV/triplanar mapping. No cast shadows, perspective, separate 3D objects, grain, UI, text or watermark."}
+  ]
+}

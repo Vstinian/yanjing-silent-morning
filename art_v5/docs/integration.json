@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-26",
+  "version": "v5-painted-city",
+  "branch": "codex/art-v5-painted-city",
+  "authoredBackgroundPlates": 3,
+  "authoredRockTextures": 1,
+  "foreground": "existing 3D foreground with triplanar cliff ink",
+  "background": "camera-registered authored matte paintings",
+  "sharedLandmarks": [
+    "IVORY_GATE_A",
+    "ARCH_BRIDGE",
+    "IVORY_GATE_B",
+    "TERRACE_EAST"
+  ],
+  "cameraRegistrationChecks": 6,
+  "browserGameplayChecks": 9,
+  "brushChecks": 9,
+  "inputChecks": 25,
+  "rendererChecks": 8,
+  "foregroundArtDrawCalls": 114,
+  "unityBuild": "passed",
+  "unityRuntime": "passed",
+  "foregroundGeometryModified": false
+}

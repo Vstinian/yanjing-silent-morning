@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-26",
+  "method": "Node VM real pointer/keyboard handlers; model loading is validated separately",
+  "passed": 25,
+  "checks": [
+    "CAM1 D screen direction OK",
+    "CAM1 A screen direction OK",
+    "CAM1 W screen direction OK",
+    "CAM1 S screen direction OK",
+    "CAM2 D screen direction OK",
+    "CAM2 A screen direction OK",
+    "CAM2 W screen direction OK",
+    "CAM2 S screen direction OK",
+    "CAM3 D screen direction OK",
+    "CAM3 A screen direction OK",
+    "CAM3 W screen direction OK",
+    "CAM3 S screen direction OK",
+    "Right-button drag does not activate the brush OK",
+    "Browser modifier shortcuts do not toggle the brush OK",
+    "Holding P does not toggle repeatedly OK",
+    "Escape cancels an unfinished stroke and releases capture OK",
+    "Pointer cancellation discards an unfinished stroke OK",
+    "Window blur cancels the stroke and exits brush mode OK",
+    "P01 legal bridge succeeds with left-button-only drag OK",
+    "P02 explains the two-object goal on entry OK",
+    "P02 circle wakes both objects OK",
+    "P02 small beast demonstrates stopping OK",
+    "P03 wind route returns without completing OK",
+    "P03 reset cancels moving lion OK",
+    "P03 ring route opens final gate OK"
+  ]
+}

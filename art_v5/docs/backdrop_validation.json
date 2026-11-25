@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-26",
+  "passed": 6,
+  "checks": [
+    "Three real painted plates and cliff albedo load without errors",
+    "Camera 1 uses its registered authored plate",
+    "Camera 2 uses its registered authored plate",
+    "Camera 3 uses its registered authored plate",
+    "GPU background pixels match height-locked authored image at 1856x850",
+    "GPU background pixels match height-locked authored image at 1440x1000"
+  ]
+}

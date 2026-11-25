@@ -1,0 +1,21 @@
+{
+  "version": "v5-painted-city",
+  "master": "backgrounds/stage01_city.png",
+  "registrationGuides": "guides/shared_landmarks.json",
+  "referenceViewport": [1856, 850],
+  "worldSequence": ["IVORY_GATE_A", "ARCH_BRIDGE", "IVORY_GATE_B", "TERRACE_EAST"],
+  "views": [
+    {"camera": 0, "level": "断桥入口", "asset": "backgrounds/stage01_city.png", "continuity": "左侧巨城门A，向上延伸的同一座长拱桥，以及右侧层叠山城构成整片城市的首次远望。"},
+    {"camera": 1, "level": "听风院", "asset": "backgrounds/stage02_city.png", "continuity": "仍保留左侧城门A，镜头更接近长拱桥，远端城门B和东侧山崖继续出现；桥体保持同一座单跨长拱，不能额外插入中间桥墩或楼阁。"},
+    {"camera": 2, "level": "钟庭", "asset": "backgrounds/stage03_city.png", "continuity": "同一座长拱桥和城门B支撑段从左侧退出画面，东侧山崖、细石阶和小城门成为主要远景。桥墩与小平台均落在山体承台上。"}
+  ],
+  "palette": {"ivoryStone": "#EEE0C0", "archIntrados": "#D7A88F", "roof": "#7C939D", "timber": "#B28A7B", "farCliff": "#ABC7D9", "fineInk": "#7E9AA7"},
+  "futureExtensionRules": [
+    "新增关卡先导出实际正交机位及共有地标草图，再以本母图和相邻已完成关卡为参考生成绘景。",
+    "必须保留至少一处相邻关卡可辨认的地标或石阶连续段，使用相同建筑家族、光向、石层走向和色板。",
+    "东侧山城作为后续关卡的继续方向，可在其后添加新的山脊与门楼；不得随意将现有巨城门、长桥替换成无关场景。",
+    "背景高度跟随正交视野锁定，窗口变窄时居中裁切；禁止把整张图压扁或拉宽。",
+    "保持细线、局部排线、平涂色面和真实承重关系；禁止以大片低面数切面或悬空空白平台代替已确认的绘制细节。",
+    "交互目标、可行走道路和鲜明反馈留给三维前景；背景不得绘制会被误认为可操作机关的图标。"
+  ]
+}

@@ -1,13 +1,11 @@
 # 神笔绘燕京：无声之晨
 
-当前版本：**V4 山体与远景山城**，按确认的概念图更新游戏内三维美术。
+当前版本：**V5 手绘山城远景**，三维前景配三关正式后景绘景，保留约定图中的细线、层叠石阶、米白城墙与陶色拱券。
 
-- 启动网页：`node server.cjs 4176`，打开 http://127.0.0.1:4176/preview.html。
-- 模型查看：http://127.0.0.1:4176/art_v4/viewer.html。
-- Unity：`unity/Assets/Scenes/ArtV4_Yanjing.unity`，版本6000.0.53f1。
-- 可编辑Blender、GLB/FBX、参考图、实际截图与验证：`art_v4/`。
-- 交接：`docs/V4美术交接.txt`。构建：`BuildArtV4.GenerateAndBuild`。
+- 试玩：运行 `node server.cjs 4176`，打开 http://127.0.0.1:4176/preview.html?v=ink-city。
+- 素材与交接：`art_v5/README.txt`；衔接规范：`art_v5/docs/continuity_plan.json`。
+- Unity场景：`unity/Assets/Scenes/ArtV5_Yanjing.unity`，构建方法 `BuildArtV5.GenerateAndBuild`。
+- Blender：`art_v5/source/Yanjing_V5_Painted_City.blend`。
+- 验证：`docs/v5_integration.json`。
 
-地面顶面与机关保持原坐标；下方新增52米山体，远景与前景采用同一正交镜头。画笔按P进入、仅用左键拖画，P/Esc收笔，再用WASD移动。
-
-网页版及Unity构建、实际运行回归均通过。当前角色仍为占位模型，未重新校准陌生玩家体验时长或跨设备帧率。
+按P落笔，仅用左键绘制；P/Esc收笔，WASD移动。断桥、听风院、钟庭共用同一组城门、长桥和山城设计，背景按正交视野高度裁切。

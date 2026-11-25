@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-26",
+  "passed": 9,
+  "checks": [
+    "Canvas disables native touch gestures; document disables overscroll",
+    "Right-button drag never activates drawing",
+    "P enters drawing once, including a held-key repeat",
+    "Escape cancels a real unfinished drag without building a bridge",
+    "Drag releases safely over the interface without clicking through",
+    "Leftward bridge stroke succeeds using only the left button at 150% display scale",
+    "Drawing preserves the current page with a real Back history entry",
+    "Escape returns to movement mode after drawing",
+    "No browser exceptions or WebGL errors"
+  ]
+}
