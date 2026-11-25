@@ -13,6 +13,8 @@
 
 编辑器菜单 **Yanjing → Build V3 remodeled scene** 可重建场景。命令行方法 `BuildArtV3.GenerateAndBuild` 构建 Windows 包；生成的 `playable/Yanjing_ArtV3.exe` 使用 `-batchmode -artAcceptance` 运行回归。
 
-程序验证：19项输入/状态、8项渲染、15组模型、6项原生源文件与7项实际浏览器检查通过；Unity运行包验证通过。体验时长尚未重新测定。
+程序验证：25项输入/状态、8项渲染、15组模型、6项原生源文件与7项实际浏览器检查通过；Unity运行包验证通过。体验时长尚未重新测定。
 
 Day 01/02 的模型源文件和场景保留，历史说明位于对应目录。
+
+网页画笔：点击「落笔模式」或按 P，然后仅按住左键拖画；P / Esc 收笔后用 WASD 移动。画笔不再使用右键组合。

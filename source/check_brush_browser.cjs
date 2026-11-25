@@ -1,0 +1,42 @@
+// Exercise the browser's real pointer/keyboard input with an actual Back history entry.
+const fs=require('fs'),path=require('path'),assert=require('assert/strict');
+const root=path.resolve(__dirname,'..'),out=path.join(root,'validation/brush-browser');fs.mkdirSync(out,{recursive:true});
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function main(){
+ const target=(await(await fetch('http://127.0.0.1:9236/json')).json()).find(p=>p.type==='page');assert(target);
+ const ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject;});
+ let serial=0;const pending=new Map(),errors=[];
+ ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);};
+ const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++serial;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}));});
+ const evaluate=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.text);return r.result.value;};
+ const wait=async expression=>{for(let i=0;i<300;i++){if(await evaluate(expression))return;await delay(100);}throw Error('Timed out: '+expression);};
+ const key=async(key,code,repeat=false)=>{await send('Input.dispatchKeyEvent',{type:'keyDown',key,code,autoRepeat:repeat});};
+ const releaseKey=async(key,code)=>send('Input.dispatchKeyEvent',{type:'keyUp',key,code});
+ const mouse=(type,p,button='left',buttons=type==='mouseReleased'?0:1)=>send('Input.dispatchMouseEvent',{type,x:p[0],y:p[1],button,buttons,clickCount:type==='mouseMoved'?0:1});
+ const checks=[];
+ await send('Runtime.enable');await send('Page.enable');
+ await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1.5,mobile:false});
+ await send('Page.navigate',{url:'http://127.0.0.1:4176/index.html?brush-test-origin'});await wait('location.search.includes("brush-test-origin")');
+ await send('Page.navigate',{url:'http://127.0.0.1:4176/preview.html?brush-test'});await wait('!!window.__day01');await delay(300);
+ const history=await send('Page.getNavigationHistory');assert(history.currentIndex>0,'Back history must exist');
+ assert.equal(await evaluate('getComputedStyle(document.querySelector("#view")).touchAction'),'none');
+ assert.equal(await evaluate('getComputedStyle(document.documentElement).overscrollBehavior'),'none');checks.push('Canvas disables native touch gestures; document disables overscroll');
+ await mouse('mousePressed',[700,500],'right',2);await mouse('mouseMoved',[500,500],'right',2);await mouse('mouseReleased',[500,500],'right',0);
+ assert.equal(await evaluate('window.__day01.getState().drawing'),false);checks.push('Right-button drag never activates drawing');
+ await key('p','KeyP');await key('p','KeyP',true);await releaseKey('p','KeyP');assert(await evaluate('window.__day01.getState().drawing'));checks.push('P enters drawing once, including a held-key repeat');
+ const ends=await evaluate('[[0,.15,3.85],[0,.15,7.15]].map(p=>window.__day01.screen(p).map(v=>v/(document.querySelector("#ink").width/innerWidth))).sort((a,b)=>b[0]-a[0])');
+ assert(ends[0][0]>ends[1][0],'Regression stroke must travel left');
+ await mouse('mousePressed',ends[0]);await mouse('mouseMoved',ends[1]);await key('Escape','Escape');await releaseKey('Escape','Escape');await mouse('mouseReleased',ends[1]);
+ assert(await evaluate('!window.__day01.getState().bridge01 && !window.__day01.getState().strokeActive && !window.__day01.getState().drawing'));checks.push('Escape cancels a real unfinished drag without building a bridge');
+ await evaluate('document.querySelector("#brush").click()');await mouse('mousePressed',ends[0]);
+ assert(await evaluate('document.querySelector("#view").hasPointerCapture(1)'),'Actual pointer capture');
+ await mouse('mouseMoved',[100,80]);await mouse('mouseReleased',[100,80]);assert(await evaluate('!window.__day01.getState().strokeActive && window.__day01.getState().camIndex===0'));checks.push('Drag releases safely over the interface without clicking through');
+ await mouse('mousePressed',ends[0]);for(let i=1;i<=20;i++)await mouse('mouseMoved',ends[0].map((v,k)=>v+(ends[1][k]-v)*i/20));await mouse('mouseReleased',ends[1]);
+ assert(await evaluate('window.__day01.getState().bridge01'));checks.push('Leftward bridge stroke succeeds using only the left button at 150% display scale');
+ const after=await send('Page.getNavigationHistory');assert.equal(after.currentIndex,history.currentIndex);assert.equal(after.entries[after.currentIndex].url,history.entries[history.currentIndex].url);checks.push('Drawing preserves the current page with a real Back history entry');
+ await key('Escape','Escape');await releaseKey('Escape','Escape');assert(await evaluate('!window.__day01.getState().drawing'));checks.push('Escape returns to movement mode after drawing');
+ assert.equal(await evaluate('document.querySelector("#view").getContext("webgl").getError()'),0);assert.deepEqual(errors,[]);checks.push('No browser exceptions or WebGL errors');
+ await delay(100);const screenshot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'left-button-bridge.png'),Buffer.from(screenshot.data,'base64'));
+ const report={date:'2026-11-26',passed:checks.length,checks};fs.writeFileSync(path.join(root,'docs/brush_browser_validation.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));ws.close();
+}
+main().catch(error=>{console.error(error);process.exitCode=1;setTimeout(()=>process.exit(1),50);});
