@@ -1,0 +1,1324 @@
+{
+  "source_layout": "source/layout_day01.json",
+  "placements": [
+    {
+      "id": "P01_BRIDGE",
+      "asset": "PROP_INK_BRIDGE",
+      "position_unity": [
+        0,
+        0,
+        5.5
+      ],
+      "scale_blender": [
+        1,
+        1,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        0,
+        0,
+        -5.5
+      ],
+      "scale_gltf": [
+        1,
+        1,
+        1
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "SC02_Wall_-10_0",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        -10,
+        0,
+        15.8
+      ],
+      "scale_blender": [
+        0.9,
+        2,
+        1.1666666666666667
+      ],
+      "rotation_blender_z": 1.5707963267948966,
+      "position_gltf": [
+        -10,
+        0,
+        -15.8
+      ],
+      "scale_gltf": [
+        0.9,
+        1.1666666666666667,
+        2
+      ],
+      "rotation_gltf_y": 1.5707963267948966,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "SC02_Wall_-10_1",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        -10,
+        0,
+        19.4
+      ],
+      "scale_blender": [
+        0.9,
+        2,
+        1.1666666666666667
+      ],
+      "rotation_blender_z": 1.5707963267948966,
+      "position_gltf": [
+        -10,
+        0,
+        -19.4
+      ],
+      "scale_gltf": [
+        0.9,
+        1.1666666666666667,
+        2
+      ],
+      "rotation_gltf_y": 1.5707963267948966,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "SC02_Wall_-10_2",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        -10,
+        0,
+        23
+      ],
+      "scale_blender": [
+        0.9,
+        2,
+        1.1666666666666667
+      ],
+      "rotation_blender_z": 1.5707963267948966,
+      "position_gltf": [
+        -10,
+        0,
+        -23
+      ],
+      "scale_gltf": [
+        0.9,
+        1.1666666666666667,
+        2
+      ],
+      "rotation_gltf_y": 1.5707963267948966,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "SC02_Wall_-10_3",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        -10,
+        0,
+        26.6
+      ],
+      "scale_blender": [
+        0.9,
+        2,
+        1.1666666666666667
+      ],
+      "rotation_blender_z": 1.5707963267948966,
+      "position_gltf": [
+        -10,
+        0,
+        -26.6
+      ],
+      "scale_gltf": [
+        0.9,
+        1.1666666666666667,
+        2
+      ],
+      "rotation_gltf_y": 1.5707963267948966,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "SC02_Wall_-10_4",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        -10,
+        0,
+        30.2
+      ],
+      "scale_blender": [
+        0.9,
+        2,
+        1.1666666666666667
+      ],
+      "rotation_blender_z": 1.5707963267948966,
+      "position_gltf": [
+        -10,
+        0,
+        -30.2
+      ],
+      "scale_gltf": [
+        0.9,
+        1.1666666666666667,
+        2
+      ],
+      "rotation_gltf_y": 1.5707963267948966,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "SC02_Wall_10_0",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        10,
+        0,
+        15.8
+      ],
+      "scale_blender": [
+        0.9,
+        2,
+        1.1666666666666667
+      ],
+      "rotation_blender_z": 1.5707963267948966,
+      "position_gltf": [
+        10,
+        0,
+        -15.8
+      ],
+      "scale_gltf": [
+        0.9,
+        1.1666666666666667,
+        2
+      ],
+      "rotation_gltf_y": 1.5707963267948966,
+      "visible_camera_mask": 8
+    },
+    {
+      "id": "SC02_Wall_10_1",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        10,
+        0,
+        19.4
+      ],
+      "scale_blender": [
+        0.9,
+        2,
+        1.1666666666666667
+      ],
+      "rotation_blender_z": 1.5707963267948966,
+      "position_gltf": [
+        10,
+        0,
+        -19.4
+      ],
+      "scale_gltf": [
+        0.9,
+        1.1666666666666667,
+        2
+      ],
+      "rotation_gltf_y": 1.5707963267948966,
+      "visible_camera_mask": 8
+    },
+    {
+      "id": "SC02_Wall_10_2",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        10,
+        0,
+        23
+      ],
+      "scale_blender": [
+        0.9,
+        2,
+        1.1666666666666667
+      ],
+      "rotation_blender_z": 1.5707963267948966,
+      "position_gltf": [
+        10,
+        0,
+        -23
+      ],
+      "scale_gltf": [
+        0.9,
+        1.1666666666666667,
+        2
+      ],
+      "rotation_gltf_y": 1.5707963267948966,
+      "visible_camera_mask": 8
+    },
+    {
+      "id": "SC02_Wall_10_3",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        10,
+        0,
+        26.6
+      ],
+      "scale_blender": [
+        0.9,
+        2,
+        1.1666666666666667
+      ],
+      "rotation_blender_z": 1.5707963267948966,
+      "position_gltf": [
+        10,
+        0,
+        -26.6
+      ],
+      "scale_gltf": [
+        0.9,
+        1.1666666666666667,
+        2
+      ],
+      "rotation_gltf_y": 1.5707963267948966,
+      "visible_camera_mask": 8
+    },
+    {
+      "id": "SC02_Wall_10_4",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        10,
+        0,
+        30.2
+      ],
+      "scale_blender": [
+        0.9,
+        2,
+        1.1666666666666667
+      ],
+      "rotation_blender_z": 1.5707963267948966,
+      "position_gltf": [
+        10,
+        0,
+        -30.2
+      ],
+      "scale_gltf": [
+        0.9,
+        1.1666666666666667,
+        2
+      ],
+      "rotation_gltf_y": 1.5707963267948966,
+      "visible_camera_mask": 8
+    },
+    {
+      "id": "SC02_BackWallL_0",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        -8.174999999999999,
+        0,
+        31.5
+      ],
+      "scale_blender": [
+        0.9125,
+        2,
+        1.1333333333333333
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        -8.174999999999999,
+        0,
+        -31.5
+      ],
+      "scale_gltf": [
+        0.9125,
+        1.1333333333333333,
+        2
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 10
+    },
+    {
+      "id": "SC02_BackWallL_1",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        -4.525,
+        0,
+        31.5
+      ],
+      "scale_blender": [
+        0.9125,
+        2,
+        1.1333333333333333
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        -4.525,
+        0,
+        -31.5
+      ],
+      "scale_gltf": [
+        0.9125,
+        1.1333333333333333,
+        2
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 10
+    },
+    {
+      "id": "SC02_BackWallR_0",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        4.5249999999999995,
+        0,
+        31.5
+      ],
+      "scale_blender": [
+        0.9125,
+        2,
+        1.1333333333333333
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        4.5249999999999995,
+        0,
+        -31.5
+      ],
+      "scale_gltf": [
+        0.9125,
+        1.1333333333333333,
+        2
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 10
+    },
+    {
+      "id": "SC02_BackWallR_1",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        8.174999999999999,
+        0,
+        31.5
+      ],
+      "scale_blender": [
+        0.9125,
+        2,
+        1.1333333333333333
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        8.174999999999999,
+        0,
+        -31.5
+      ],
+      "scale_gltf": [
+        0.9125,
+        1.1333333333333333,
+        2
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 10
+    },
+    {
+      "id": "SC03_SideWall_-13_0",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        -13,
+        0,
+        33.166666666666664
+      ],
+      "scale_blender": [
+        0.8333333333333334,
+        1.8,
+        0.7999999999999999
+      ],
+      "rotation_blender_z": 1.5707963267948966,
+      "position_gltf": [
+        -13,
+        0,
+        -33.166666666666664
+      ],
+      "scale_gltf": [
+        0.8333333333333334,
+        0.7999999999999999,
+        1.8
+      ],
+      "rotation_gltf_y": 1.5707963267948966,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "SC03_SideWall_-13_1",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        -13,
+        0,
+        36.5
+      ],
+      "scale_blender": [
+        0.8333333333333334,
+        1.8,
+        0.7999999999999999
+      ],
+      "rotation_blender_z": 1.5707963267948966,
+      "position_gltf": [
+        -13,
+        0,
+        -36.5
+      ],
+      "scale_gltf": [
+        0.8333333333333334,
+        0.7999999999999999,
+        1.8
+      ],
+      "rotation_gltf_y": 1.5707963267948966,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "SC03_SideWall_-13_2",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        -13,
+        0,
+        39.833333333333336
+      ],
+      "scale_blender": [
+        0.8333333333333334,
+        1.8,
+        0.7999999999999999
+      ],
+      "rotation_blender_z": 1.5707963267948966,
+      "position_gltf": [
+        -13,
+        0,
+        -39.833333333333336
+      ],
+      "scale_gltf": [
+        0.8333333333333334,
+        0.7999999999999999,
+        1.8
+      ],
+      "rotation_gltf_y": 1.5707963267948966,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "SC03_SideWall_13_0",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        13,
+        0,
+        33.166666666666664
+      ],
+      "scale_blender": [
+        0.8333333333333334,
+        1.8,
+        0.7999999999999999
+      ],
+      "rotation_blender_z": 1.5707963267948966,
+      "position_gltf": [
+        13,
+        0,
+        -33.166666666666664
+      ],
+      "scale_gltf": [
+        0.8333333333333334,
+        0.7999999999999999,
+        1.8
+      ],
+      "rotation_gltf_y": 1.5707963267948966,
+      "visible_camera_mask": 8
+    },
+    {
+      "id": "SC03_SideWall_13_1",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        13,
+        0,
+        36.5
+      ],
+      "scale_blender": [
+        0.8333333333333334,
+        1.8,
+        0.7999999999999999
+      ],
+      "rotation_blender_z": 1.5707963267948966,
+      "position_gltf": [
+        13,
+        0,
+        -36.5
+      ],
+      "scale_gltf": [
+        0.8333333333333334,
+        0.7999999999999999,
+        1.8
+      ],
+      "rotation_gltf_y": 1.5707963267948966,
+      "visible_camera_mask": 8
+    },
+    {
+      "id": "SC03_SideWall_13_2",
+      "asset": "ENV_WALL_4M",
+      "position_unity": [
+        13,
+        0,
+        39.833333333333336
+      ],
+      "scale_blender": [
+        0.8333333333333334,
+        1.8,
+        0.7999999999999999
+      ],
+      "rotation_blender_z": 1.5707963267948966,
+      "position_gltf": [
+        13,
+        0,
+        -39.833333333333336
+      ],
+      "scale_gltf": [
+        0.8333333333333334,
+        0.7999999999999999,
+        1.8
+      ],
+      "rotation_gltf_y": 1.5707963267948966,
+      "visible_camera_mask": 8
+    },
+    {
+      "id": "P03_BRIDGE_wind",
+      "asset": "PROP_INK_BRIDGE",
+      "position_unity": [
+        -8,
+        0,
+        43
+      ],
+      "scale_blender": [
+        1,
+        0.9333333333333332,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        -8,
+        0,
+        -43
+      ],
+      "scale_gltf": [
+        1,
+        1,
+        0.9333333333333332
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "P03_BRIDGE_ring",
+      "asset": "PROP_INK_BRIDGE",
+      "position_unity": [
+        0,
+        0,
+        43
+      ],
+      "scale_blender": [
+        1,
+        0.9333333333333332,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        0,
+        0,
+        -43
+      ],
+      "scale_gltf": [
+        1,
+        1,
+        0.9333333333333332
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "P03_BRIDGE_stop",
+      "asset": "PROP_INK_BRIDGE",
+      "position_unity": [
+        8,
+        0,
+        43
+      ],
+      "scale_blender": [
+        1,
+        0.9333333333333332,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        8,
+        0,
+        -43
+      ],
+      "scale_gltf": [
+        1,
+        1,
+        0.9333333333333332
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "SC01_EntryFrame",
+      "asset": "ENV_GATE_5M",
+      "position_unity": [
+        0,
+        0,
+        -1
+      ],
+      "scale_blender": [
+        0.96,
+        0.75,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        0,
+        0,
+        1
+      ],
+      "scale_gltf": [
+        0.96,
+        1,
+        0.75
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 8
+    },
+    {
+      "id": "SC01_ExitFrame",
+      "asset": "ENV_GATE_5M",
+      "position_unity": [
+        0,
+        0,
+        12.4
+      ],
+      "scale_blender": [
+        0.96,
+        0.75,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        0,
+        0,
+        -12.4
+      ],
+      "scale_gltf": [
+        0.96,
+        1,
+        0.75
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 9
+    },
+    {
+      "id": "SC02_ExitGate",
+      "asset": "ENV_GATE_5M",
+      "position_unity": [
+        0,
+        0,
+        31.5
+      ],
+      "scale_blender": [
+        0.96,
+        0.75,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        0,
+        0,
+        -31.5
+      ],
+      "scale_gltf": [
+        0.96,
+        1,
+        0.75
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 10
+    },
+    {
+      "id": "WIND01",
+      "asset": "PROP_WINDWHEEL",
+      "position_unity": [
+        -6,
+        0,
+        22
+      ],
+      "scale_blender": [
+        1,
+        1,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        -6,
+        0,
+        -22
+      ],
+      "scale_gltf": [
+        1,
+        1,
+        1
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "BELL01",
+      "asset": "PROP_BELL_SMALL",
+      "position_unity": [
+        6,
+        0,
+        23
+      ],
+      "scale_blender": [
+        1,
+        1,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        6,
+        0,
+        -23
+      ],
+      "scale_gltf": [
+        1,
+        1,
+        1
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "STOP01",
+      "asset": "PROP_STOP_PLATFORM",
+      "position_unity": [
+        -1.1,
+        0,
+        28.3
+      ],
+      "scale_blender": [
+        0.55,
+        0.55,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        -1.1,
+        0,
+        -28.3
+      ],
+      "scale_gltf": [
+        0.55,
+        1,
+        0.55
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "CUB01",
+      "asset": "CHR_STONE_LION",
+      "position_unity": [
+        -5.2,
+        0,
+        28.3
+      ],
+      "scale_blender": [
+        0.55,
+        0.55,
+        0.55
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        -5.2,
+        0,
+        -28.3
+      ],
+      "scale_gltf": [
+        0.55,
+        0.55,
+        0.55
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "LION03",
+      "asset": "CHR_STONE_LION",
+      "position_unity": [
+        0,
+        0,
+        36.5
+      ],
+      "scale_blender": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        0,
+        0,
+        -36.5
+      ],
+      "scale_gltf": [
+        1.05,
+        1.05,
+        1.05
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "TOWER03",
+      "asset": "ENV_BELLTOWER",
+      "position_unity": [
+        0,
+        0,
+        53
+      ],
+      "scale_blender": [
+        1,
+        1,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        0,
+        0,
+        -53
+      ],
+      "scale_gltf": [
+        1,
+        1,
+        1
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "WIND03",
+      "asset": "PROP_WINDWHEEL",
+      "position_unity": [
+        -8,
+        0,
+        46.4
+      ],
+      "scale_blender": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        -8,
+        0,
+        -46.4
+      ],
+      "scale_gltf": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "STOP03",
+      "asset": "PROP_STOP_PLATFORM",
+      "position_unity": [
+        8,
+        0,
+        46.5
+      ],
+      "scale_blender": [
+        1,
+        1,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        8,
+        0,
+        -46.5
+      ],
+      "scale_gltf": [
+        1,
+        1,
+        1
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "SIGN_wind_20.6",
+      "asset": "PROP_SIGN_WIND",
+      "position_unity": [
+        -4.9,
+        0,
+        20.6
+      ],
+      "scale_blender": [
+        1,
+        1,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        -4.9,
+        0,
+        -20.6
+      ],
+      "scale_gltf": [
+        1,
+        1,
+        1
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "SIGN_ring_20.6",
+      "asset": "PROP_SIGN_RING",
+      "position_unity": [
+        4.9,
+        0,
+        20.6
+      ],
+      "scale_blender": [
+        1,
+        1,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        4.9,
+        0,
+        -20.6
+      ],
+      "scale_gltf": [
+        1,
+        1,
+        1
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "SIGN_stop_29.2",
+      "asset": "PROP_SIGN_STOP",
+      "position_unity": [
+        -1.1,
+        0,
+        29.2
+      ],
+      "scale_blender": [
+        1,
+        1,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        -1.1,
+        0,
+        -29.2
+      ],
+      "scale_gltf": [
+        1,
+        1,
+        1
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "SIGN_wind_40.4",
+      "asset": "PROP_SIGN_WIND",
+      "position_unity": [
+        -6.45,
+        0,
+        40.4
+      ],
+      "scale_blender": [
+        1,
+        1,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        -6.45,
+        0,
+        -40.4
+      ],
+      "scale_gltf": [
+        1,
+        1,
+        1
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "SIGN_ring_40.4",
+      "asset": "PROP_SIGN_RING",
+      "position_unity": [
+        1.55,
+        0,
+        40.4
+      ],
+      "scale_blender": [
+        1,
+        1,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        1.55,
+        0,
+        -40.4
+      ],
+      "scale_gltf": [
+        1,
+        1,
+        1
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "SIGN_stop_40.4",
+      "asset": "PROP_SIGN_STOP",
+      "position_unity": [
+        9.55,
+        0,
+        40.4
+      ],
+      "scale_blender": [
+        1,
+        1,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "position_gltf": [
+        9.55,
+        0,
+        -40.4
+      ],
+      "scale_gltf": [
+        1,
+        1,
+        1
+      ],
+      "rotation_gltf_y": 0,
+      "visible_camera_mask": 15
+    },
+    {
+      "id": "GUARD_SC01_ExitFrame_-1",
+      "asset": "CHR_STONE_LION",
+      "position_unity": [
+        -3.8,
+        0,
+        10
+      ],
+      "scale_blender": [
+        1,
+        1,
+        1
+      ],
+      "rotation_blender_z": 3.141592653589793,
+      "visible_camera_mask": 9
+    },
+    {
+      "id": "GUARD_SC01_ExitFrame_1",
+      "asset": "CHR_STONE_LION",
+      "position_unity": [
+        3.8,
+        0,
+        10
+      ],
+      "scale_blender": [
+        1,
+        1,
+        1
+      ],
+      "rotation_blender_z": 3.141592653589793,
+      "visible_camera_mask": 9
+    },
+    {
+      "id": "GUARD_SC02_ExitGate_-1",
+      "asset": "CHR_STONE_LION",
+      "position_unity": [
+        -3.8,
+        0,
+        29.1
+      ],
+      "scale_blender": [
+        1,
+        1,
+        1
+      ],
+      "rotation_blender_z": 3.141592653589793,
+      "visible_camera_mask": 10
+    },
+    {
+      "id": "GUARD_SC02_ExitGate_1",
+      "asset": "CHR_STONE_LION",
+      "position_unity": [
+        3.8,
+        0,
+        29.1
+      ],
+      "scale_blender": [
+        1,
+        1,
+        1
+      ],
+      "rotation_blender_z": 3.141592653589793,
+      "visible_camera_mask": 10
+    },
+    {
+      "id": "ENV_MOUNTAIN_FOUNDATION",
+      "asset": "ENV_MOUNTAIN_FOUNDATION",
+      "position_unity": [
+        0,
+        0,
+        0
+      ],
+      "scale_blender": [
+        1,
+        1,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "visible_camera_mask": 15,
+      "visual_only": true
+    },
+    {
+      "id": "ENV_DISTANT_CITY",
+      "asset": "ENV_DISTANT_CITY",
+      "position_unity": [
+        0,
+        0,
+        0
+      ],
+      "scale_blender": [
+        1,
+        1,
+        1
+      ],
+      "rotation_blender_z": 0,
+      "visible_camera_mask": 15,
+      "visual_only": true
+    }
+  ],
+  "static_review_only": false,
+  "cameras": [
+    {
+      "id": "CAM01_ENTRY",
+      "position": [
+        13,
+        10,
+        -20
+      ],
+      "target": [
+        0,
+        5.8,
+        9.5
+      ],
+      "ortho": 35
+    },
+    {
+      "id": "CAM02_COURT",
+      "position": [
+        22,
+        20,
+        3
+      ],
+      "target": [
+        0,
+        6.6,
+        24
+      ],
+      "ortho": 40
+    },
+    {
+      "id": "CAM03_BELL",
+      "position": [
+        25,
+        20,
+        21
+      ],
+      "target": [
+        0,
+        4,
+        46
+      ],
+      "ortho": 40
+    },
+    {
+      "id": "CAM00_OVERVIEW",
+      "position": [
+        48,
+        55,
+        -15
+      ],
+      "target": [
+        0,
+        3,
+        28
+      ],
+      "ortho": 90
+    }
+  ],
+  "camera_cutaway": {
+    "CAM03_BELL": {
+      "hideVisualOnly": [
+        "SC02_ExitGate",
+        "SC02_BackWallL",
+        "SC02_BackWallR",
+        "SC03_SideWall_13"
+      ],
+      "matchLogicalIdOrPrefix": true,
+      "reason": "Foreground walls and gate can occlude the lion and right branch. Retain collision and logical gate state.",
+      "camera_note": "Camera Y reduced from 23m to 15m so the bell remains visible under the pavilion roof."
+    }
+  },
+  "version": "v4-mountain-city",
+  "palette": {
+    "wall": "#BCC6BB",
+    "wood": "#AC7166",
+    "floor": "#E8D6B8",
+    "stone": "#DDD7C3",
+    "roof": "#697F89",
+    "ink": "#293E4A",
+    "paper": "#F6EBD6",
+    "accent": "#C66E59",
+    "gold": "#C4A164",
+    "wind": "#8FAAA2",
+    "stop": "#8796A4",
+    "sky": "#A6C3CF",
+    "hatch": "#637985",
+    "rock": "#A5ADA2",
+    "rock_light": "#BCC0AF",
+    "rock_dark": "#929F99",
+    "strata": "#C2BCA5",
+    "rock_ink": "#707F7C",
+    "bg_wall": "#EEE0C0",
+    "bg_stone": "#F2E6CC",
+    "bg_peach": "#D7A88F",
+    "bg_wood": "#BB9386",
+    "bg_roof": "#9AAFB4",
+    "bg_ink": "#8AA2A6",
+    "bg_hatch": "#A5B4B0",
+    "bg_cliff": "#B2C8CE",
+    "bg_cliff_light": "#C5D4D3",
+    "bg_cliff_dark": "#A2BCC6"
+  },
+  "camera_policy": {
+    "description": "Per-instance bit mask, 1 << camera index. Foreground art is hidden to retain puzzle visibility; colliders and gameplay states remain authoritative."
+  },
+  "reference": "art_v4/references/approved_mountain_city.png",
+  "terrain_policy": {
+    "floorTopUnchanged": true,
+    "foundationTopY": -0.46,
+    "foundationBottomY": -52,
+    "visualOnly": true,
+    "bridgeGapsRemainOpen": true
+  }
+}

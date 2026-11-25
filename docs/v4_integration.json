@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-26",
+  "version": "v4-mountain-city",
+  "branch": "codex/art-v4-mountain-city",
+  "assets": 17,
+  "usedPrefabs": 13,
+  "visualInstances": 47,
+  "foundationDepthMetres": 52,
+  "groundElevationUnchanged": true,
+  "actualDeepBridgeGaps": 4,
+  "sharedOrthographicProjection": true,
+  "backgroundIsRealGeometry": true,
+  "baselineArtDrawCalls": 126,
+  "modelChecks": 17,
+  "nativeGeometryChecks": 6,
+  "browserChecks": 7,
+  "brushChecks": 9,
+  "unityBuild": "passed",
+  "unityRuntime": "passed",
+  "frameRateMeasured": false
+}

@@ -1,0 +1,592 @@
+{
+  "version": "v4-mountain-city",
+  "date": "2026-11-26",
+  "units": "metres",
+  "export_coordinate": "Y up; source Blender Z up",
+  "palette": {
+    "wall": "#BCC6BB",
+    "wood": "#AC7166",
+    "floor": "#E8D6B8",
+    "stone": "#DDD7C3",
+    "roof": "#697F89",
+    "ink": "#293E4A",
+    "paper": "#F6EBD6",
+    "accent": "#C66E59",
+    "gold": "#C4A164",
+    "wind": "#8FAAA2",
+    "stop": "#8796A4",
+    "sky": "#A6C3CF",
+    "hatch": "#637985",
+    "rock": "#A5ADA2",
+    "rock_light": "#BCC0AF",
+    "rock_dark": "#929F99",
+    "strata": "#C2BCA5",
+    "rock_ink": "#707F7C",
+    "bg_wall": "#EEE0C0",
+    "bg_stone": "#F2E6CC",
+    "bg_peach": "#D7A88F",
+    "bg_wood": "#BB9386",
+    "bg_roof": "#9AAFB4",
+    "bg_ink": "#8AA2A6",
+    "bg_hatch": "#A5B4B0",
+    "bg_cliff": "#B2C8CE",
+    "bg_cliff_light": "#C5D4D3",
+    "bg_cliff_dark": "#A2BCC6"
+  },
+  "assets": [
+    {
+      "id": "ENV_FLOOR_4M",
+      "file_glb": "models/ENV_FLOOR_4M.glb",
+      "file_fbx": "models/ENV_FLOOR_4M.fbx",
+      "pivot": "top-surface centre",
+      "bounds_blender": {
+        "min": [
+          -2.009999990463257,
+          -2.009999990463257,
+          -0.32999998331069946
+        ],
+        "max": [
+          2.009999990463257,
+          2.009999990463257,
+          0.010000000707805157
+        ]
+      },
+      "dimensions_unity": [
+        4.019999980926514,
+        0.3399999840185046,
+        4.019999980926514
+      ],
+      "triangle_count_mesh_only": 196,
+      "animated_parts": [],
+      "notes": "V3 warm stone paving, 4m module; unchanged top-pivot and collision footprint.",
+      "renderers": 3
+    },
+    {
+      "id": "ENV_WALL_4M",
+      "file_glb": "models/ENV_WALL_4M.glb",
+      "file_fbx": "models/ENV_WALL_4M.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -2.0199999809265137,
+          -0.4010000228881836,
+          -0.01399993896484375
+        ],
+        "max": [
+          2.0199999809265137,
+          0.4010000228881836,
+          6.306000232696533
+        ]
+      },
+      "dimensions_unity": [
+        4.039999961853027,
+        6.320000171661377,
+        0.8020000457763672
+      ],
+      "triangle_count_mesh_only": 3948,
+      "animated_parts": [],
+      "notes": "V3 celadon masonry, 6.2m tall with crenellations; footprint retains 4m grid.",
+      "renderers": 4
+    },
+    {
+      "id": "ENV_COLUMN_3M",
+      "file_glb": "models/ENV_COLUMN_3M.glb",
+      "file_fbx": "models/ENV_COLUMN_3M.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -0.3458847105503082,
+          -0.3458847105503082,
+          -0.006000000983476639
+        ],
+        "max": [
+          0.3458847105503082,
+          0.3458847105503082,
+          3.055999994277954
+        ]
+      },
+      "dimensions_unity": [
+        0.6917694211006165,
+        3.0619999952614307,
+        0.6917694211006165
+      ],
+      "triangle_count_mesh_only": 7140,
+      "animated_parts": [],
+      "notes": "V3 faded vermilion timber post and limestone column base.",
+      "renderers": 5
+    },
+    {
+      "id": "ENV_STEP_4M",
+      "file_glb": "models/ENV_STEP_4M.glb",
+      "file_fbx": "models/ENV_STEP_4M.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -2.00600004196167,
+          -0.31200000643730164,
+          -0.009999999776482582
+        ],
+        "max": [
+          2.00600004196167,
+          0.3100000023841858,
+          0.2149999886751175
+        ]
+      },
+      "dimensions_unity": [
+        4.01200008392334,
+        0.22499998845160007,
+        0.6220000088214874
+      ],
+      "triangle_count_mesh_only": 116,
+      "animated_parts": [],
+      "notes": "V3 warm limestone stair module.",
+      "renderers": 2
+    },
+    {
+      "id": "ENV_ROOF_5M",
+      "file_glb": "models/ENV_ROOF_5M.glb",
+      "file_fbx": "models/ENV_ROOF_5M.fbx",
+      "pivot": "attachment plane centre",
+      "bounds_blender": {
+        "min": [
+          -2.577502965927124,
+          -1.452420711517334,
+          0.00599999725818634
+        ],
+        "max": [
+          2.577502965927124,
+          1.452420711517334,
+          1.5821775197982788
+        ]
+      },
+      "dimensions_unity": [
+        5.155005931854248,
+        1.5761775225400925,
+        2.904841423034668
+      ],
+      "triangle_count_mesh_only": 1340,
+      "animated_parts": [],
+      "notes": "V3 grey-tile hip-and-gable roof, weighted eave contours.",
+      "renderers": 3
+    },
+    {
+      "id": "ENV_GATE_5M",
+      "file_glb": "models/ENV_GATE_5M.glb",
+      "file_fbx": "models/ENV_GATE_5M.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -5.4160003662109375,
+          -2.4280805587768555,
+          -0.014000002294778824
+        ],
+        "max": [
+          5.436000347137451,
+          2.4280805587768555,
+          15.312177658081055
+        ]
+      },
+      "dimensions_unity": [
+        10.852000713348389,
+        15.326177660375834,
+        4.856161117553711
+      ],
+      "triangle_count_mesh_only": 61124,
+      "animated_parts": [
+        {
+          "node": "DoorHinge_L",
+          "axis_unity": "+Y",
+          "usage": "Swing +/-90 degrees; original gameplay binding retained",
+          "pivot_blender": [
+            -2.48,
+            0.88,
+            0
+          ]
+        },
+        {
+          "node": "DoorHinge_R",
+          "axis_unity": "+Y",
+          "usage": "Swing +/-90 degrees; original gameplay binding retained",
+          "pivot_blender": [
+            2.48,
+            0.88,
+            0
+          ]
+        }
+      ],
+      "notes": "V3 monumental grey-brick gate: 5m clear arch, 9.6m city platform, double eaves. Retains original door hinge names.",
+      "renderers": 12
+    },
+    {
+      "id": "PROP_WINDWHEEL",
+      "file_glb": "models/PROP_WINDWHEEL.glb",
+      "file_fbx": "models/PROP_WINDWHEEL.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -1.1995000839233398,
+          -0.9044135212898254,
+          -0.004500000737607479
+        ],
+        "max": [
+          2.32450008392334,
+          0.9044135212898254,
+          3.999500274658203
+        ]
+      },
+      "dimensions_unity": [
+        3.5240001678466797,
+        4.004000275395811,
+        1.8088270425796509
+      ],
+      "triangle_count_mesh_only": 2136,
+      "animated_parts": [
+        {
+          "node": "Rotor_Pivot",
+          "axis_unity": "+Z",
+          "usage": "Continuous rotation, 45–70 degrees/sec",
+          "pivot_blender": [
+            0,
+            -0.16,
+            2.8
+          ],
+          "pivot_gltf": [
+            0,
+            2.8,
+            0.16
+          ],
+          "axis_gltf": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "node": "Flag_Pivot",
+          "axis_unity": "+Y",
+          "usage": "Optional small sway, no cloth simulation",
+          "pivot_blender": [
+            1.2,
+            0,
+            3.2
+          ],
+          "pivot_gltf": [
+            1.2,
+            3.2,
+            0
+          ],
+          "axis_gltf": [
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "notes": "Rotor pivot at 2.8m; rotate around exported Z axis",
+      "renderers": 8
+    },
+    {
+      "id": "PROP_BELL_SMALL",
+      "file_glb": "models/PROP_BELL_SMALL.glb",
+      "file_fbx": "models/PROP_BELL_SMALL.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -1.1794999837875366,
+          -0.6694615483283997,
+          -0.004500000737607479
+        ],
+        "max": [
+          1.1794999837875366,
+          0.6694615483283997,
+          3.0144999027252197
+        ]
+      },
+      "dimensions_unity": [
+        2.3589999675750732,
+        3.018999903462827,
+        1.3389230966567993
+      ],
+      "triangle_count_mesh_only": 3464,
+      "animated_parts": [
+        {
+          "node": "BellBody_Pivot",
+          "axis_unity": "+X",
+          "usage": "Damped ±8 degree swing",
+          "pivot_blender": [
+            0,
+            0,
+            2.73
+          ],
+          "pivot_gltf": [
+            0,
+            2.73,
+            0
+          ],
+          "axis_gltf": [
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "notes": "BellBody_Pivot at suspension, includes rim and clapper",
+      "renderers": 6
+    },
+    {
+      "id": "PROP_STOP_PLATFORM",
+      "file_glb": "models/PROP_STOP_PLATFORM.glb",
+      "file_fbx": "models/PROP_STOP_PLATFORM.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -1.2045000791549683,
+          -1.2045000791549683,
+          -0.004500000737607479
+        ],
+        "max": [
+          1.2045000791549683,
+          1.2045000791549683,
+          0.3669999837875366
+        ]
+      },
+      "dimensions_unity": [
+        2.4090001583099365,
+        0.3714999845251441,
+        2.4090001583099365
+      ],
+      "triangle_count_mesh_only": 512,
+      "animated_parts": [],
+      "notes": "The stop symbol faces the approach; no moving parts",
+      "renderers": 3
+    },
+    {
+      "id": "PROP_SIGN_WIND",
+      "file_glb": "models/PROP_SIGN_WIND.glb",
+      "file_fbx": "models/PROP_SIGN_WIND.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -0.6294999718666077,
+          -0.12600001692771912,
+          -0.004500000737607479
+        ],
+        "max": [
+          0.6294999718666077,
+          0.06449999660253525,
+          2.4045000076293945
+        ]
+      },
+      "dimensions_unity": [
+        1.2589999437332153,
+        2.409000008367002,
+        0.19050001353025436
+      ],
+      "triangle_count_mesh_only": 856,
+      "animated_parts": [],
+      "notes": "Original symbol; front is export -Z",
+      "renderers": 4
+    },
+    {
+      "id": "PROP_SIGN_RING",
+      "file_glb": "models/PROP_SIGN_RING.glb",
+      "file_fbx": "models/PROP_SIGN_RING.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -0.6294999718666077,
+          -0.12600000202655792,
+          -0.004500000737607479
+        ],
+        "max": [
+          0.6294999718666077,
+          0.06449999660253525,
+          2.4045000076293945
+        ]
+      },
+      "dimensions_unity": [
+        1.2589999437332153,
+        2.409000008367002,
+        0.19049999862909317
+      ],
+      "triangle_count_mesh_only": 504,
+      "animated_parts": [],
+      "notes": "Original symbol; front is export -Z",
+      "renderers": 4
+    },
+    {
+      "id": "PROP_SIGN_STOP",
+      "file_glb": "models/PROP_SIGN_STOP.glb",
+      "file_fbx": "models/PROP_SIGN_STOP.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -0.6294999718666077,
+          -0.12600000202655792,
+          -0.004500000737607479
+        ],
+        "max": [
+          0.6294999718666077,
+          0.06449999660253525,
+          2.4045000076293945
+        ]
+      },
+      "dimensions_unity": [
+        1.2589999437332153,
+        2.409000008367002,
+        0.19049999862909317
+      ],
+      "triangle_count_mesh_only": 512,
+      "animated_parts": [],
+      "notes": "Original symbol; front is export -Z",
+      "renderers": 5
+    },
+    {
+      "id": "PROP_INK_BRIDGE",
+      "file_glb": "models/PROP_INK_BRIDGE.glb",
+      "file_fbx": "models/PROP_INK_BRIDGE.fbx",
+      "pivot": "top-surface centre",
+      "bounds_blender": {
+        "min": [
+          -1.0045000314712524,
+          -1.5045000314712524,
+          -0.2045000046491623
+        ],
+        "max": [
+          1.0045000314712524,
+          1.5045000314712524,
+          0.020000003278255463
+        ]
+      },
+      "dimensions_unity": [
+        2.009000062942505,
+        0.22450000792741776,
+        3.009000062942505
+      ],
+      "triangle_count_mesh_only": 252,
+      "animated_parts": [],
+      "notes": "2m wide x 3m long; visual only, use a box collider",
+      "renderers": 2
+    },
+    {
+      "id": "CHR_STONE_LION",
+      "file_glb": "models/CHR_STONE_LION.glb",
+      "file_fbx": "models/CHR_STONE_LION.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -0.5044999718666077,
+          -0.6682587265968323,
+          -0.004500000737607479
+        ],
+        "max": [
+          0.5110000371932983,
+          0.8550000190734863,
+          1.5875393152236938
+        ]
+      },
+      "dimensions_unity": [
+        1.015500009059906,
+        1.5920393159613013,
+        1.5232587456703186
+      ],
+      "triangle_count_mesh_only": 6860,
+      "animated_parts": [],
+      "notes": "Scale variant for cub; animate root translation with 1cm body bob",
+      "renderers": 4
+    },
+    {
+      "id": "ENV_BELLTOWER",
+      "file_glb": "models/ENV_BELLTOWER.glb",
+      "file_fbx": "models/ENV_BELLTOWER.fbx",
+      "pivot": "bottom-centre",
+      "bounds_blender": {
+        "min": [
+          -4.679523468017578,
+          -4.195000171661377,
+          -0.010000000707805157
+        ],
+        "max": [
+          4.679523468017578,
+          3.6040561199188232,
+          10.232177734375
+        ]
+      },
+      "dimensions_unity": [
+        9.359046936035156,
+        10.242177735082805,
+        7.7990562915802
+      ],
+      "triangle_count_mesh_only": 25536,
+      "animated_parts": [
+        {
+          "node": "TowerBell_Pivot",
+          "axis_unity": "+X",
+          "usage": "Gentle strike; original gameplay binding retained",
+          "pivot_blender": [
+            0,
+            0,
+            5.6
+          ]
+        }
+      ],
+      "notes": "V3 double-eaved Beijing bell pavilion; open lower hall keeps the ringing target readable.",
+      "renderers": 7
+    },
+    {
+      "id": "ENV_MOUNTAIN_FOUNDATION",
+      "file_glb": "models/ENV_MOUNTAIN_FOUNDATION.glb",
+      "file_fbx": "models/ENV_MOUNTAIN_FOUNDATION.fbx",
+      "pivot": "shared-game-world-origin",
+      "bounds_blender": {
+        "min": [
+          -17.156173706054688,
+          -2.4477858543395996,
+          -52.00086975097656
+        ],
+        "max": [
+          16.860620498657227,
+          59.547569274902344,
+          -0.4440000057220459
+        ]
+      },
+      "dimensions_unity": [
+        34.016794204711914,
+        51.55686974525452,
+        61.99535512924194
+      ],
+      "triangle_count_mesh_only": 11996,
+      "animated_parts": [],
+      "notes": "Visual-only real geometry; no colliders; same orthographic projection as gameplay.",
+      "renderers": 5
+    },
+    {
+      "id": "ENV_DISTANT_CITY",
+      "file_glb": "models/ENV_DISTANT_CITY.glb",
+      "file_fbx": "models/ENV_DISTANT_CITY.fbx",
+      "pivot": "shared-game-world-origin",
+      "bounds_blender": {
+        "min": [
+          -44.85328674316406,
+          1.8784385919570923,
+          -65.0006332397461
+        ],
+        "max": [
+          11.90675163269043,
+          115.83451843261719,
+          8.913671493530273
+        ]
+      },
+      "dimensions_unity": [
+        56.76003837585449,
+        73.91430473327637,
+        113.9560798406601
+      ],
+      "triangle_count_mesh_only": 112195,
+      "animated_parts": [],
+      "notes": "Visual-only real geometry; no colliders; same orthographic projection as gameplay.",
+      "renderers": 12
+    }
+  ],
+  "source": "source/Yanjing_Mountain_City_Editable.blend"
+}

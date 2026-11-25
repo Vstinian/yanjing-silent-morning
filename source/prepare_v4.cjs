@@ -1,0 +1,36 @@
+// The V4 concept is rebuilt as shared 3D meshes, with unchanged gameplay data.
+const fs=require('fs'),path=require('path');const root=path.resolve(__dirname,'..');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const write=(p,s)=>{fs.mkdirSync(path.dirname(path.join(root,p)),{recursive:true});fs.writeFileSync(path.join(root,p),s);};
+const original=JSON.parse(read('art_v3/asset_manifest.json')),newModels=JSON.parse(read('art_v4/asset_manifest.json'));
+const extras=newModels.assets.filter(a=>['ENV_MOUNTAIN_FOUNDATION','ENV_DISTANT_CITY'].includes(a.id));
+const manifest={...original,version:'v4-mountain-city',date:'2026-11-26',palette:{...original.palette,...newModels.palette},source:'source/Yanjing_Mountain_City_Editable.blend',assets:[...original.assets,...extras]};
+for(const a of original.assets)for(const field of['file_glb','file_fbx'])fs.copyFileSync(path.join(root,'art_v3',a[field]),path.join(root,'art_v4',a[field]));
+write('art_v4/asset_manifest.json',JSON.stringify(manifest,null,2));
+const layout=JSON.parse(read('art_v3/scene_placements.json'));layout.version='v4-mountain-city';layout.palette=manifest.palette;
+for(const id of['ENV_MOUNTAIN_FOUNDATION','ENV_DISTANT_CITY'])layout.placements.push({id,asset:id,position_unity:[0,0,0],scale_blender:[1,1,1],rotation_blender_z:0,visible_camera_mask:15,visual_only:true});
+layout.reference='art_v4/references/approved_mountain_city.png';layout.terrain_policy={floorTopUnchanged:true,foundationTopY:-.46,foundationBottomY:-52,visualOnly:true,bridgeGapsRemainOpen:true};
+write('art_v4/scene_placements.json',JSON.stringify(layout,null,2));write('source/art_layout.js','window.YANJING_ART_LAYOUT='+JSON.stringify(layout)+';');
+const models={};for(const a of manifest.assets)models[a.id]=fs.readFileSync(path.join(root,'art_v4',a.file_glb)).toString('base64');
+write('art_v4/source/assets_data.js','window.ART_DAY02='+JSON.stringify({manifest,models})+';');
+for(const a of manifest.assets){const dest=path.join(root,'unity/Assets/ArtV4/Models',a.id+'.fbx');fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,'art_v4',a.file_fbx),dest);}
+write('unity/Assets/ArtV4/scene_placements.json',JSON.stringify(layout,null,2));write('unity/Assets/ArtV4/asset_manifest.json',JSON.stringify(manifest,null,2));
+write('unity/Assets/Editor/ArtV4ModelImporter.cs',read('unity/Assets/Editor/ArtV3ModelImporter.cs').replaceAll('ArtV3','ArtV4'));
+let builder=read('unity/Assets/Editor/BuildArtV3.cs').replaceAll('ArtV3','ArtV4').replaceAll('ART_V3','ART_V4').replaceAll('V3','V4').replaceAll('v3-unity','v4-unity').replaceAll('visuals.Count!=45','visuals.Count!=47').replaceAll('Expected 45 visuals','Expected 47 visuals');
+const palette=Object.entries(manifest.palette).map(([k,v])=>'{"'+k+'","'+v+'"}').join(',');
+builder=builder.replace(/static Dictionary<string,string> palette=.*?;\r?\n/,'static Dictionary<string,string> palette=new Dictionary<string,string>{'+palette+',{"sand","#E8D6B8"}};\n');
+builder=builder.replace('palette.Keys.FirstOrDefault','palette.Keys.OrderByDescending(k=>k.Length).FirstOrDefault').replace('key=="ink"||key=="hatch"','key.EndsWith("ink")||key.EndsWith("hatch")');
+builder=builder.replace('AssetDatabase.CreateAsset(m,Base+', 'm.SetFloat("_Background",key.StartsWith("bg_")?1:0);m.SetFloat("_Rock",key.StartsWith("rock")||key=="strata"?1:0);AssetDatabase.CreateAsset(m,Base+');
+write('unity/Assets/Editor/BuildArtV4.cs',builder);
+let shader=read('unity/Assets/ArtV3/Shaders/ArtV3Surface.shader').replaceAll('ArtV3','ArtV4');
+shader=shader.replace('_InkOnly("Geometry ink",Float)=0','_InkOnly("Geometry ink",Float)=0 _Background("Distant art",Float)=0 _Rock("Rock hatching",Float)=0');
+shader=shader.replace('float _InkOnly;','float _InkOnly; float _Background; float _Rock;');
+shader=shader.replace('float shade=n>.5?1:n>.05?.86:.68;','float shade=_Background>.5?(n>.5?1:n>.05?.97:.88):(n>.5?1:n>.05?.86:.68);');
+shader=shader.replace('if(n<.05)color=lerp','if(n<.05&&_Background<.5)color=lerp');
+shader=shader.replace('float phase=coord*14;','if(_Rock>.5)coord=i.world.y+i.world.x*.42+i.world.z*.19;float phase=coord*(_Rock>.5?6:14);');
+shader=shader.replace('color=lerp(color,float3(.16,.24,.29),stroke*fade*weight);','color=lerp(color,_Background>.5?float3(.54,.64,.65):float3(.16,.24,.29),stroke*fade*weight*(_Background>.5?.4:_Rock>.5?.28:1));');
+write('unity/Assets/ArtV4/Shaders/ArtV4Surface.shader',shader);
+let html=read('preview.html').replace('art_v3/source/assets_data.js','art_v4/source/assets_data.js').replace('V3 / ARCHITECTURE REMODEL','V4 / MOUNTAIN CITY').replace('V3 城门重建预览','V4 山城与远景');write('preview.html',html);
+let viewer=read('art_v3/viewer.html').replaceAll('Art V3','Art V4').replaceAll('ART V3','ART V4').replaceAll('第二天','第四版');write('art_v4/viewer.html',viewer);
+write('art_v4/source/viewer.js',read('art_v3/source/viewer.js').replace('const names={',"const names={ENV_MOUNTAIN_FOUNDATION:'山体基础',ENV_DISTANT_CITY:'远景城墙与山城',"));
+console.log('V4_PREPARED',manifest.assets.length,'assets;',layout.placements.length,'visuals');

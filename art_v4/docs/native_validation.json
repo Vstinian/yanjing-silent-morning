@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-26",
+  "passed": 6,
+  "checks": [
+    "Foundation remains below the original ground plane and reaches 52m down",
+    "Existing terrace footprints retain their original top elevation",
+    "All four bridge gaps remain actual deep empty chasms",
+    "Distant city geometry does not intrude into playable spaces above the floor",
+    "Foreground and distant city use unchanged shared orthographic camera transforms",
+    "Browser and Unity keep identical authoritative collision and gameplay geometry"
+  ]
+}
