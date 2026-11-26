@@ -1,7 +1,7 @@
 {
   "date": "2026-11-26",
   "method": "Node VM real pointer/keyboard handlers; model loading is validated separately",
-  "passed": 25,
+  "passed": 31,
   "checks": [
     "CAM1 D screen direction OK",
     "CAM1 A screen direction OK",
@@ -26,7 +26,13 @@
     "P02 circle wakes both objects OK",
     "P02 small beast demonstrates stopping OK",
     "P03 wind route returns without completing OK",
+    "Stop waits for recall near origin, then returns",
     "P03 reset cancels moving lion OK",
-    "P03 ring route opens final gate OK"
+    "Local reset cancels feedback without a delayed transition",
+    "Local reset cancels return without a delayed transition",
+    "Local reset cancels stopped without a delayed transition",
+    "Waiting lion resumes automatically after bridge",
+    "P03 ring route opens final gate OK",
+    "Completed route survives local reset"
   ]
 }

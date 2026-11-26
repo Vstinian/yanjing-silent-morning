@@ -17,7 +17,7 @@ async function main(){
  await send('Runtime.enable');await send('Page.enable');
  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1.5,mobile:false});
  await send('Page.navigate',{url:'http://127.0.0.1:4176/index.html?brush-test-origin'});await wait('location.search.includes("brush-test-origin")');
- await send('Page.navigate',{url:'http://127.0.0.1:4176/preview.html?brush-test'});await wait('!!window.__day01');await delay(300);
+ await send('Page.navigate',{url:'http://127.0.0.1:4176/preview.html?inspect&brush-test'});await wait('!!window.__day01');await delay(300);
  const history=await send('Page.getNavigationHistory');assert(history.currentIndex>0,'Back history must exist');
  assert.equal(await evaluate('getComputedStyle(document.querySelector("#view")).touchAction'),'none');
  assert.equal(await evaluate('getComputedStyle(document.documentElement).overscrollBehavior'),'none');checks.push('Canvas disables native touch gestures; document disables overscroll');

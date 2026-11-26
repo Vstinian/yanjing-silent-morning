@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-27",
+  "passed": 12,
+  "checks": [
+    "Offline single-file build loads V6 palette and all three embedded backgrounds",
+    "Title starts with actual mouse input",
+    "H opens first contextual hint",
+    "Tab opens unseen journal cards",
+    "Journal pauses player movement",
+    "Restart confirmation can be cancelled",
+    "Two viewport sizes work",
+    "Real circle input wakes wind and bell",
+    "All three observed cards load offline",
+    "Confirmed restart clears observations",
+    "Actual cast-shadow pass ready",
+    "No JavaScript or WebGL errors"
+  ]
+}

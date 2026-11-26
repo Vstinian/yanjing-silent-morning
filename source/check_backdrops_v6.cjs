@@ -8,7 +8,7 @@ async function main(){
  const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
  const delay=ms=>new Promise(r=>setTimeout(r,ms));const checks=[];
  await send('Page.enable');await send('Emulation.setDeviceMetricsOverride',{width:1856,height:850,deviceScaleFactor:1,mobile:false});
- await send('Page.navigate',{url:'http://127.0.0.1:4176/preview.html?validate=flat-city'});
+ await send('Page.navigate',{url:(process.env.YANJING_TEST_URL||'http://127.0.0.1:4176')+"/preview.html?inspect&validate=flat-city"});
  for(let i=0;i<300;i++){if(await ev('window.__day01?.getArtStatus().backgroundReady && window.__day01?.getArtStatus().rockReady'))break;await delay(100);}
  const ready=await ev('window.__day01.getArtStatus()');assert(ready.backgroundReady&&ready.rockReady);assert.equal(ready.backgroundCount,3);assert.deepEqual(ready.backgroundErrors,[]);checks.push('Three V6 blue-grey plates and flat mountain surfaces are ready');
  for(let camera=0;camera<3;camera++){

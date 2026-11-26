@@ -5,7 +5,7 @@
   "backgroundGPUChecks": 6,
   "brushChecks": 9,
   "modelChecks": 9,
-  "inputChecks": 25,
+  "inputChecks": 31,
   "unityBuild": "passed",
   "nativeRuntime": "passed",
   "nativeVisual": "47 placements; no added colliders; all camera masks; floor and foundation height preserved",

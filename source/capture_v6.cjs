@@ -7,7 +7,7 @@ async function main(){
  const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
  await send('Runtime.enable');
  await send('Page.enable');await send('Emulation.setDeviceMetricsOverride',{width:1856,height:850,deviceScaleFactor:1,mobile:false});
- await send('Page.navigate',{url:'http://127.0.0.1:4176/preview.html?v=flat-city'});
+ await send('Page.navigate',{url:(process.env.YANJING_TEST_URL||'http://127.0.0.1:4176')+"/preview.html?inspect&v=flat-city"});
  for(let i=0;i<200;i++){if(await ev('!!window.__day01'))break;await new Promise(r=>setTimeout(r,100));}
  for(let i=0;i<200;i++){if(await ev('window.__day01?.getArtStatus().backgroundReady && window.__day01?.getArtStatus().rockReady'))break;await new Promise(r=>setTimeout(r,100));}
  const folder=path.join(__dirname,'../art_v6/renders');fs.mkdirSync(folder,{recursive:true});
