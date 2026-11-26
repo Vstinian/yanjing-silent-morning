@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-27",
+  "passed": 6,
+  "checks": [
+    "Three V6 blue-grey plates and flat mountain surfaces are ready",
+    "Camera 1 uses its registered authored plate",
+    "Camera 2 uses its registered authored plate",
+    "Camera 3 uses its registered authored plate",
+    "GPU background pixels match height-locked authored image at 1856x850",
+    "GPU background pixels match height-locked authored image at 1440x1000"
+  ]
+}

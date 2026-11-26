@@ -1,0 +1,21 @@
+{
+  "version": "v6-flat-mountain-city",
+  "date": "2026-11-27",
+  "browser": 10,
+  "backgroundGPUChecks": 6,
+  "brushChecks": 9,
+  "modelChecks": 9,
+  "inputChecks": 25,
+  "unityBuild": "passed",
+  "nativeRuntime": "passed",
+  "nativeVisual": "47 placements; no added colliders; all camera masks; floor and foundation height preserved",
+  "models": "13 runtime model types, animated pivots retained",
+  "changes": [
+    "Approved six-image palette and graphic flat surfaces",
+    "Real cast shadows; bronze and wood retain hue",
+    "510 rock faces simplified without moving playable top",
+    "Three pure background plates preserve blue-grey gate and arch bridge"
+  ],
+  "gameUrl": "http://127.0.0.1:4176/preview.html?v=flat-city",
+  "gitUpload": false
+}

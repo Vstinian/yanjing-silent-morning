@@ -9,7 +9,7 @@ const captures=new Set();
 const canvas={width:1440,height:900,getContext:()=>gl,addEventListener:(k,fn)=>canvasEvents[k]=fn,focus(){},getBoundingClientRect:()=>({left:0,top:0,width:1440,height:900}),setPointerCapture:id=>captures.add(id),hasPointerCapture:id=>captures.has(id),releasePointerCapture:id=>captures.delete(id)},ink={width:1440,height:900,getContext:()=>ctx};
 const document={querySelector:s=>s==='#view'?canvas:s==='#ink'?ink:elements[s]||(elements[s]={style:{},textContent:'',classList:{toggle(){}}}),querySelectorAll:()=>buttons};
 const sandbox={console,document,innerWidth:1440,innerHeight:900,devicePixelRatio:1,requestAnimationFrame:fn=>nextFrame=fn,Float32Array,Math};sandbox.window=sandbox;sandbox.YANJING=data;sandbox.addEventListener=(k,fn)=>listeners[k]=fn;
-vm.createContext(sandbox);vm.runInContext(fs.readFileSync(__dirname+'/preview.js','utf8'),sandbox);const game=sandbox.__day01;
+vm.createContext(sandbox);vm.runInContext(fs.readFileSync(__dirname+'/visual_style.js','utf8'),sandbox);vm.runInContext(fs.readFileSync(__dirname+'/preview.js','utf8'),sandbox);const game=sandbox.__day01;
 function step(n=1){for(let i=0;i<n;i++){time+=16;nextFrame(time);}}
 function key(k,down=true){listeners[down?'keydown':'keyup']({key:k,preventDefault(){}});}
 function select(i){buttons[i].onclick();step();}

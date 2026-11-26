@@ -1,0 +1,37 @@
+{
+  "version": "v6-flat-mountain-city",
+  "sharedLandmarks": [
+    "BLUE_GREY_GATE_A",
+    "ARCH_BRIDGE",
+    "BLUE_GREY_GATE_B",
+    "TERRACE_EAST"
+  ],
+  "views": [
+    {
+      "camera": 0,
+      "stage": "断桥入口",
+      "plate": "backgrounds/stage01_city.png",
+      "continuity": "左侧青灰细长门楼与拱桥首次出现；右侧层叠山城延续。"
+    },
+    {
+      "camera": 1,
+      "stage": "听风院",
+      "plate": "backgrounds/stage02_city.png",
+      "continuity": "同一对青灰门楼与单跨拱桥继续出现；采用听风院机位的背景重绘。"
+    },
+    {
+      "camera": 2,
+      "stage": "钟庭",
+      "plate": "backgrounds/stage03_city.png",
+      "continuity": "共享青灰门楼与拱桥位于左上，东侧层叠山崖继续成为主要远景。"
+    }
+  ],
+  "rules": [
+    "背景门楼使用青灰色、细长比例与原有尺度，禁止扩大成抢眼的白色门楼。",
+    "沿用同一建筑家族、正交投影、屋顶轮廓、光向和山体层理。",
+    "可行走地面高度与关卡逻辑保持原样；实体山体延伸到约-52米。",
+    "前景通过深蓝灰屋顶、暖色石墙、红木及冷色块状阴影突出；后景线条、对比度随距离减弱。",
+    "后景只含不可交互环境，风轮、铜钟、符号牌与石狮始终由真实游戏对象渲染。",
+    "未来关卡以相邻实机视角和共享地标为依据延展，不切换为无关景观。"
+  ]
+}

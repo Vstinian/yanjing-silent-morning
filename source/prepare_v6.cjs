@@ -1,0 +1,33 @@
+// Rebuild the V6 browser definitions and native scene builder from shared approved art.
+const fs=require('fs'),path=require('path');const root=path.resolve(__dirname,'..');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8'),write=(p,s)=>{fs.mkdirSync(path.dirname(path.join(root,p)),{recursive:true});fs.writeFileSync(path.join(root,p),s);};
+const cp=(a,b)=>{fs.mkdirSync(path.dirname(path.join(root,b)),{recursive:true});fs.copyFileSync(path.join(root,a),path.join(root,b));};
+const dims=p=>{let b=fs.readFileSync(path.join(root,p));return[b.readUInt32BE(16),b.readUInt32BE(20)];};
+const palette=JSON.parse(read('art_v6/palette.json'));
+const frames=[1,2,3].map((n,camera)=>({camera,id:['ENTRY_CANYON','WIND_COURTYARD','BELL_SUMMIT'][camera],src:'art_v6/backgrounds/stage0'+n+'_city.png',dimensions:dims('art_v6/backgrounds/stage0'+n+'_city.png'),landmarks:['BLUE_GREY_GATE_A','ARCH_BRIDGE','BLUE_GREY_GATE_B','TERRACE_EAST']}));
+const definition={version:'v6-flat-mountain-city',frames,rockTexture:null,flatSurfaces:true,registration:'height-locked, center-cropped per orthographic camera; no stretching',atmosphere:[.06,.025],blendSeconds:.18,referenceSize:[1856,850],sharedPlan:'docs/continuity_plan.json'};
+write('art_v6/asset_manifest.json',JSON.stringify(definition,null,2));write('source/art_backdrops.js','window.YANJING_BACKDROPS='+JSON.stringify(definition)+';');
+const layout=JSON.parse(read('art_v5/scene_placements.json'));layout.version=definition.version;Object.assign(layout.palette,palette);layout.backdropManifest='art_v6/asset_manifest.json';layout.placements.find(p=>p.id==='ENV_DISTANT_CITY').visible_camera_mask=0;
+write('art_v6/scene_placements.json',JSON.stringify(layout,null,2));write('source/art_layout.js','window.YANJING_ART_LAYOUT='+JSON.stringify(layout)+';');
+const encoded=fs.readFileSync(path.join(root,'art_v6/models/ENV_MOUNTAIN_FOUNDATION.glb')).toString('base64');
+write('art_v6/source/assets_patch.js','// V6 flat rock planes; other animated source meshes are shared.\nwindow.ART_DAY02.models.ENV_MOUNTAIN_FOUNDATION='+JSON.stringify(encoded)+';\n');
+let html=read('preview.html').replaceAll('V5 / INK MOUNTAIN CITY','V6 / QUIET COLOR CITY').replaceAll('V5 手绘山城','V6 色面山城');
+if(!html.includes('source/visual_style.js'))html=html.replace('<script src="source/art_models.js">','<script src="art_v6/source/assets_patch.js"></script><script src="source/visual_style.js"></script><script src="source/shadow_renderer.js"></script><script src="source/art_models.js">');
+write('preview.html',html);
+for(const f of frames)cp(f.src,'unity/Assets/ArtV6/Backgrounds/'+path.basename(f.src));
+cp('art_v6/models/ENV_MOUNTAIN_FOUNDATION.fbx','unity/Assets/ArtV6/Models/ENV_MOUNTAIN_FOUNDATION.fbx');write('unity/Assets/ArtV6/scene_placements.json',JSON.stringify(layout,null,2));
+let builder=read('unity/Assets/Editor/BuildArtV5.cs').replaceAll('ArtV5','ArtV6').replaceAll('ART_V5','ART_V6').replaceAll('V5_','V6_').replaceAll('Build V5 illustrated scene','Build V6 flat-color scene').replaceAll('validation/v5-unity','validation/v6-unity');
+builder=builder.replace(/static Dictionary<string,string> palette=new Dictionary<string,string>\{[^;]*;/,'static Dictionary<string,string> palette=new Dictionary<string,string>{'+Object.entries(palette).map(([k,v])=>'{'+JSON.stringify(k)+','+JSON.stringify(v)+'}').join(',')+'};');
+builder=builder.replace(/if\(key.StartsWith\("rock"\)\|\|key=="strata"\)\{m.SetTexture[^}]*\}/,'');
+builder=builder.replace('AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ArtV4/Models/"+id+".fbx")','AssetDatabase.LoadAssetAtPath<GameObject>((id=="ENV_MOUNTAIN_FOUNDATION"?Base+"Models/":"Assets/ArtV4/Models/")+id+".fbx")');
+builder=builder.replace('ConfigureBackdrop(logic);','ConfigureLighting();ConfigurePlayer(logic);ConfigureBackdrop(logic);');
+builder=builder.replace('controller.backdrop=quad.GetComponent<Renderer>();','material.SetFloat("_Desaturation",.06f);material.SetFloat("_Haze",.025f);controller.backdrop=quad.GetComponent<Renderer>();');
+builder=builder.replaceAll('1600,1000','1856,850');
+builder=builder.replace('m.color=c;','m.color=c;m.SetFloat("_TintFloor",key=="gold"?.74f:key=="wood"?.5f:0f);');
+builder=builder.replace('r.sharedMaterials=r.sharedMaterials.Select(Surface).ToArray();','r.sharedMaterials=r.sharedMaterials.Select(Surface).ToArray();if(r.sharedMaterials.All(m=>m.name.EndsWith("_hatch")))r.enabled=false;');
+const lighting='\n static void ConfigureLighting(){var ob=new GameObject("V6_Morning_Sun");var sun=ob.AddComponent<Light>();sun.type=LightType.Directional;sun.color=Color.white;sun.intensity=1;sun.shadows=LightShadows.Hard;sun.shadowStrength=1;sun.shadowBias=.035f;sun.shadowNormalBias=.1f;sun.shadowResolution=UnityEngine.Rendering.LightShadowResolution.VeryHigh;ob.transform.rotation=Quaternion.LookRotation(-new Vector3(-.5f,.8f,-.35f));QualitySettings.shadows=ShadowQuality.All;QualitySettings.shadowDistance=150;QualitySettings.shadowCascades=2;}\n';
+builder=builder.replace(/\r?\n}\s*$/,lighting+" static void ConfigurePlayer(Day01Controller logic){var old=logic.player.GetComponent<Renderer>();if(old)old.enabled=false;foreach(var pair in new[]{new{type=PrimitiveType.Cylinder,name=\"V6_Player_Body\",key=\"accent\",position=new Vector3(0,-.4f,0),scale=new Vector3(.833f,.765f,.833f)},new{type=PrimitiveType.Sphere,name=\"V6_Player_Head\",key=\"paper\",position=new Vector3(0,.61f,0),scale=new Vector3(.667f,.471f,.667f)}}){var ob=GameObject.CreatePrimitive(pair.type);ob.name=pair.name;UnityEngine.Object.DestroyImmediate(ob.GetComponent<Collider>());ob.transform.SetParent(logic.player,false);ob.transform.localPosition=pair.position;ob.transform.localScale=pair.scale;ob.GetComponent<Renderer>().sharedMaterial=materials[pair.key];}}"+'\n}\n');write('unity/Assets/Editor/BuildArtV6.cs',builder);
+write('unity/Assets/Editor/V6TextureImporter.cs',read('unity/Assets/Editor/V5TextureImporter.cs').replaceAll('V5','V6').replaceAll('ArtV5','ArtV6'));
+write('unity/Assets/Editor/ArtV6ModelImporter.cs',read('unity/Assets/Editor/ArtV4ModelImporter.cs').replaceAll('ArtV4','ArtV6'));
+console.log('V6_ASSETS_PREPARED',frames.map(f=>f.dimensions),'palette',Object.keys(palette).length);
+

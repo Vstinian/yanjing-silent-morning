@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-27",
+  "passed": 9,
+  "baselineDrawCalls": 105,
+  "checks": [
+    "13 actual models decode including replacement foundation",
+    "Animated door, wind and bell pivots retained",
+    "Flat surfaces do not require old tiled albedo",
+    "Finite visible/dynamic model matrices",
+    "Draw calls below 500",
+    "Real bridge adds geometry",
+    "Final camera cutaway retained",
+    "Shared approved palette used in real GLB batches",
+    "510 rock faces flattened without raising playable floor"
+  ]
+}
