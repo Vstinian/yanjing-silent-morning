@@ -7,7 +7,7 @@ async function main(){
  const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++serial;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}));});
  const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
  await send('Page.enable');await send('Emulation.setDeviceMetricsOverride',{width:1856,height:850,deviceScaleFactor:1,mobile:false});
- const nav=await send('Page.navigate',{url:'http://127.0.0.1:4176/preview.html?guide=v5'});if(nav.errorText)throw Error(nav.errorText);
+ const nav=await send('Page.navigate',{url:'http://127.0.0.1:4176/preview.html?inspect&guide=v5'});if(nav.errorText)throw Error(nav.errorText);
  let ready=false;for(let i=0;i<300;i++){if(await ev('!!window.__day01')){ready=true;break;}await new Promise(r=>setTimeout(r,100));}if(!ready)throw Error('Game did not initialize');
  await ev(`document.querySelectorAll('header,#hint,#status,#ink').forEach(e=>e.style.display='none');
  const baseRender=window.YanjingArtRenderer.prototype.render;

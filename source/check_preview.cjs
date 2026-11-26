@@ -8,7 +8,7 @@ const gl=new Proxy({getShaderParameter:()=>true,getProgramParameter:()=>true,get
 const captures=new Set();
 const canvas={width:1440,height:900,getContext:()=>gl,addEventListener:(k,fn)=>canvasEvents[k]=fn,focus(){},getBoundingClientRect:()=>({left:0,top:0,width:1440,height:900}),setPointerCapture:id=>captures.add(id),hasPointerCapture:id=>captures.has(id),releasePointerCapture:id=>captures.delete(id)},ink={width:1440,height:900,getContext:()=>ctx};
 const document={querySelector:s=>s==='#view'?canvas:s==='#ink'?ink:elements[s]||(elements[s]={style:{},textContent:'',classList:{toggle(){}}}),querySelectorAll:()=>buttons};
-const sandbox={console,document,innerWidth:1440,innerHeight:900,devicePixelRatio:1,requestAnimationFrame:fn=>nextFrame=fn,Float32Array,Math};sandbox.window=sandbox;sandbox.YANJING=data;sandbox.addEventListener=(k,fn)=>listeners[k]=fn;
+const sandbox={console,document,location:{search:'?inspect'},Day3Session:class { open(){} sound(){} tick(){} },innerWidth:1440,innerHeight:900,devicePixelRatio:1,requestAnimationFrame:fn=>nextFrame=fn,Float32Array,Math};sandbox.window=sandbox;sandbox.YANJING=data;sandbox.addEventListener=(k,fn)=>listeners[k]=fn;
 vm.createContext(sandbox);vm.runInContext(fs.readFileSync(__dirname+'/preview.js','utf8'),sandbox);const game=sandbox.__day01;
 function step(n=1){for(let i=0;i<n;i++){time+=16;nextFrame(time);}}
 function key(k,down=true){listeners[down?'keydown':'keyup']({key:k,preventDefault(){}});}
@@ -29,6 +29,14 @@ pointer('pointerdown',bridgePoints[0]);pointer('pointermove',bridgePoints[1]);li
 line([0,.15,7.15],[0,.15,3.85]);assert(game.getState().bridge01);assert(!captures.size);checks.push('P01 legal bridge succeeds with left-button-only drag OK');
 select(1);assert(elements['#message'].textContent.includes('唤醒风轮和小铜钟'));checks.push('P02 explains the two-object goal on entry OK');circle([-6,2.8,22]);circle([6,2.1,23]);assert(game.getState().wind&&game.getState().bell);checks.push('P02 circle wakes both objects OK');step(320);assert(game.getState().stopSeen);checks.push('P02 small beast demonstrates stopping OK');
 select(2);line([-8,.15,41.6],[-8,.15,44.4]);circle([0,1.2,36.5]);step(900);assert.equal(game.getState().lionState,'sleep');assert(!game.getState().completed);checks.push('P03 wind route returns without completing OK');
-line([8,.15,41.6],[8,.15,44.4]);circle([0,1.2,36.5]);step(30);key('r');key('r',false);assert.equal(game.getState().route,'');assert.equal(game.getState().lionState,'sleep');checks.push('P03 reset cancels moving lion OK');
-line([0,.15,41.6],[0,.15,44.4]);circle([0,1.2,36.5]);step(600);assert(game.getState().completed);checks.push('P03 ring route opens final gate OK');
+line([8,.15,41.6],[8,.15,44.4]);circle([0,1.2,36.5]);step(450);assert.equal(game.getState().lionState,'stopped');step(250);assert.equal(game.getState().lionState,'stopped');key('e');step(450);assert.equal(game.getState().lionState,'sleep');checks.push('Stop waits for recall near origin, then returns');circle([0,1.2,36.5]);step(30);key('r');key('r',false);assert.equal(game.getState().route,'');assert.equal(game.getState().lionState,'sleep');checks.push('P03 reset cancels moving lion OK');
+for(const [target,x] of [['feedback',-8],['return',-8],['stopped',8]]){
+ line([x,.15,41.6],[x,.15,44.4]);circle([0,1.2,36.5]);
+ for(let i=0;i<900 && game.getState().lionState!==target;i++)step();
+ assert.equal(game.getState().lionState,target);key('r');key('r',false);step(500);
+ assert.equal(game.getState().route,'');assert.equal(game.getState().lionState,'sleep');assert(!game.getState().completed);
+ checks.push('Local reset cancels '+target+' without a delayed transition');
+}
+circle([0,1.2,36.5]);step(100);assert.equal(game.getState().lionState,'waiting');line([0,.15,41.6],[0,.15,44.4]);step(600);checks.push('Waiting lion resumes automatically after bridge');assert(game.getState().completed);checks.push('P03 ring route opens final gate OK');
+key('r');assert(game.getState().completed && game.getState().route==='ring');checks.push('Completed route survives local reset');
 const result={date:'2026-11-26',method:'Node VM real pointer/keyboard handlers; model loading is validated separately',passed:checks.length,checks};fs.writeFileSync(__dirname+'/../docs/verification.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));
