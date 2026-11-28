@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-27T13:18:14.052Z",
+  "passed": 5,
+  "actualJointSampling": true,
+  "ankleMinimum": 0.12861087918281555,
+  "ankleMaximum": 0.248252272605896,
+  "kneeBendRangeDegrees": [
+    18.937214843415433,
+    73.40072142179513
+  ],
+  "checks": [
+    "Stance stays near floor",
+    "Swing foot lifts",
+    "Knee flexes",
+    "Knee extends",
+    "Slow motion and pause work"
+  ],
+  "clip": "renders/WALK_SIDE.webm"
+}

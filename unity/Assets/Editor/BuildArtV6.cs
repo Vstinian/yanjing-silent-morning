@@ -56,5 +56,6 @@ public static class BuildArtV6 {
  }
 
  static void ConfigureLighting(){var ob=new GameObject("V6_Morning_Sun");var sun=ob.AddComponent<Light>();sun.type=LightType.Directional;sun.color=Color.white;sun.intensity=1;sun.shadows=LightShadows.Hard;sun.shadowStrength=1;sun.shadowBias=.035f;sun.shadowNormalBias=.1f;sun.shadowResolution=UnityEngine.Rendering.LightShadowResolution.VeryHigh;ob.transform.rotation=Quaternion.LookRotation(-new Vector3(-.5f,.8f,-.35f));QualitySettings.shadows=ShadowQuality.All;QualitySettings.shadowDistance=150;QualitySettings.shadowCascades=2;}
- static void ConfigurePlayer(Day01Controller logic){var old=logic.player.GetComponent<Renderer>();if(old)old.enabled=false;foreach(var pair in new[]{new{type=PrimitiveType.Cylinder,name="V6_Player_Body",key="accent",position=new Vector3(0,-.4f,0),scale=new Vector3(.833f,.765f,.833f)},new{type=PrimitiveType.Sphere,name="V6_Player_Head",key="paper",position=new Vector3(0,.61f,0),scale=new Vector3(.667f,.471f,.667f)}}){var ob=GameObject.CreatePrimitive(pair.type);ob.name=pair.name;UnityEngine.Object.DestroyImmediate(ob.GetComponent<Collider>());ob.transform.SetParent(logic.player,false);ob.transform.localPosition=pair.position;ob.transform.localScale=pair.scale;ob.GetComponent<Renderer>().sharedMaterial=materials[pair.key];}}
+ static void ConfigurePlayer(Day01Controller logic){PainterInstaller.Configure(logic);}
+
 }

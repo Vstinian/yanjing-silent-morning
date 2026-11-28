@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-27T13:22:21.617Z",
+  "base": "3015767",
+  "character": "CHR_PAINTER",
+  "revision": 2,
+  "buildPassed": true,
+  "runtimePassed": true,
+  "gaitChecks": 5,
+  "inputChecks": 31,
+  "modelChecks": 11,
+  "browserCharacterChecks": 11,
+  "browserGameplayChecks": 10,
+  "offlineChecks": 12,
+  "nativeChecks": [
+    "FBX loaded with sixteen hierarchical joints",
+    "Readable cloth geometry",
+    "Placeholder hidden",
+    "Existing collision unchanged",
+    "Walk and turn follow actual movement",
+    "Actual knee flexion",
+    "Stops return to idle",
+    "Brush tip moves up and forward",
+    "Face matches movement direction",
+    "V6 scenery and complete puzzle flow pass"
+  ],
+  "files": {
+    "source": "characters/painter/source/CHR_PAINTER.blend",
+    "glb": "characters/painter/models/CHR_PAINTER.glb",
+    "fbx": "characters/painter/models/CHR_PAINTER.fbx",
+    "scene": "unity/Assets/Scenes/ArtV6_Yanjing.unity"
+  },
+  "animation": "Hierarchical 16-joint gait, two-link leg IK, foot roll, elbow flex and cloth deformation; no skinned skeleton",
+  "gitPush": false
+}

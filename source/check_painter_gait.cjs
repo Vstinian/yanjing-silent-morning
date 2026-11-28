@@ -1,0 +1,19 @@
+// Validate actual rendered joint positions, not just animation weights; save an actual motion clip.
+const fs=require('fs'),path=require('path'),assert=require('assert/strict'),delay=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{const page=(await(await fetch('http://127.0.0.1:9236/json')).json()).find(p=>p.type==='page'),ws=new WebSocket(page.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let id=0;const pending=new Map();
+ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}};
+const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});
+const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
+await send('Page.enable');await send('Emulation.setDeviceMetricsOverride',{width:1000,height:900,deviceScaleFactor:1,mobile:false});await send('Page.navigate',{url:(process.env.YANJING_TEST_URL||'http://127.0.0.1:4177')+'/characters/painter/index.html'});
+for(let i=0;i<300&&!await ev('!!window.__painter');i++)await delay(100);
+await ev('document.querySelector(\'[data-yaw="1.5707963"]\').click();document.querySelector("#motion").value="walk";document.querySelector("#motion").dispatchEvent(new Event("change"))');await delay(500);
+const recording=ev(`new Promise(resolve=>{const canvas=document.querySelector('#view'),rec=new MediaRecorder(canvas.captureStream(30),{mimeType:'video/webm'}),chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.readAsDataURL(new Blob(chunks,{type:'video/webm'}));};rec.start();setTimeout(()=>rec.stop(),2600);})`);
+const samples=[];for(let i=0;i<60;i++){samples.push(await ev('({j:window.__painter.joints,feet:window.__painter.pose.feet})'));await delay(40);}
+const out=path.resolve(__dirname,'../characters/painter');fs.writeFileSync(path.join(out,'renders/WALK_SIDE.webm'),Buffer.from(await recording,'base64'));
+const ankles=samples.flatMap(s=>[s.j.Painter_Foot_L[1],s.j.Painter_Foot_R[1]]),minimum=Math.min(...ankles),maximum=Math.max(...ankles);
+const bend=samples.map(s=>{const h=s.j.Painter_Leg_L,k=s.j.Painter_Knee_L,a=s.j.Painter_Foot_L,v=h.map((x,i)=>x-k[i]),w=a.map((x,i)=>x-k[i]);return 180-Math.acos(Math.max(-1,Math.min(1,v.reduce((sum,x,i)=>sum+x*w[i],0)/Math.hypot(...v)/Math.hypot(...w))))*180/Math.PI;});
+assert(minimum>.08&&minimum<.17,'Stance ankle must remain close to the ground');assert(maximum>.19&&maximum<.35,'Swing foot must visibly lift');assert(Math.max(...bend)>30,'Actual knee must flex');assert(Math.max(...bend)-Math.min(...bend)>12,'Knee must extend again');
+await ev('document.querySelector("#slow").click()');await delay(100);await ev('document.querySelector("#pause").click()');const before=await ev('window.__painter.pose.phase');await delay(160);assert.equal(await ev('window.__painter.pose.phase'),before);
+const screenshot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'renders/WALK_SIDE.png'),Buffer.from(screenshot.data,'base64'));
+const report={date:new Date().toISOString(),passed:5,actualJointSampling:true,ankleMinimum:minimum,ankleMaximum:maximum,kneeBendRangeDegrees:[Math.min(...bend),Math.max(...bend)],checks:['Stance stays near floor','Swing foot lifts','Knee flexes','Knee extends','Slow motion and pause work'],clip:'renders/WALK_SIDE.webm'};fs.writeFileSync(path.join(out,'docs/gait_validation.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));ws.close();
+})().catch(e=>{console.error(e);process.exitCode=1;setTimeout(()=>process.exit(1),50);});

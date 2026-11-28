@@ -1,10 +1,16 @@
 # 神笔绘燕京：无声之晨
 
+统一发布版本：**2026-11-28-unified-v6-day3-painter-r2**。`main` 是唯一的开发基准，原 `codex/art-v5-painted-city` 分支同步为相同版本。此版本同时包含 V6 场景美术、Day 3 玩法和第二版人物；新 clone 直接使用 `main`，无需再切换旧美术分支。
+
+已构建的试玩包见 [releases/README.md](releases/README.md)，版本、源码校验值与包校验值见 [docs/current_release.json](docs/current_release.json)。运行包请完整解压，避免与旧版本的 DLL 或 Data 文件夹混用。
+
+角色已重制为“补画人”第二版：按设定图调整约七头身比例，重做米白布头巾、薄肩布、朱红长袍、画袋和神笔。网页版与 Unity 使用同一三维模型，16 个层级关节实现屈膝、脚掌起落、摆臂、重心转移和提笔，衣摆随步态变形。素材、可编辑源文件与接入说明见 `characters/painter/README.txt`；预览入口 `characters/painter/index.html` 支持慢动作与暂停。
+
 当前版本：**V6 色面山城**。按最新六张美术图统一平涂色板、清晰轮廓与冷色投影，使用青灰细长门楼及拱桥的三关后景。
 
 ## 网页交付版
 
-先运行 `python source/build_day3_web.py` 生成合并版离线游戏，再按 `source/package_web_release.py` 归档完整网页交付包。运行包在 `playable/` 下生成，不进入Git。
+先运行 `python source/build_day3_web.py` 生成合并版离线游戏，再按 `source/package_web_release.py` 归档完整网页交付包。本地运行包在 `playable/` 下生成；统一发布的网页及 Windows 压缩包随仓库保存在 `releases/`。
 
 合并版已通过Edge离线标题、手札暂停、提示、机关观察卡与重开检查（1280×720和1856×850），以及浏览器机关通关与Unity原生回归。检查记录见 `docs/merged_offline_validation.json`、`docs/v6_integration.json`。Chrome、两名陌生玩家独立通关与第二台电脑复测仍需针对合并版登记；既有交付记录保留于 `docs/web-release/`。
 

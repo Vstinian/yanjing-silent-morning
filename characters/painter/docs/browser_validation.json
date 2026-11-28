@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-27T13:18:22.551Z",
+  "passed": 11,
+  "checks": [
+    "Real GLB has all sixteen hierarchical joints",
+    "Front, side and back render from the same 3D model",
+    "Walking advances real limb pivots",
+    "Drawing lifts brush arm without cloth simulation",
+    "Actual game replaces cylinder/sphere placeholder with painter",
+    "Real D input moves character and drives walk pose",
+    "Stopping returns limbs smoothly to idle",
+    "Actual P input switches to raised brush pose",
+    "Painter remains loaded in all three puzzle cameras",
+    "Day3 journal still pauses movement",
+    "No JavaScript exceptions or WebGL errors"
+  ]
+}

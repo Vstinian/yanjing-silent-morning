@@ -23,6 +23,9 @@ public class Day01Controller : MonoBehaviour {
   }
  }
  public bool LionMoving { get { return moving; } }
+ public bool BrushMode => brushMode;
+ public bool StrokeActive => stroke.Count > 0;
+ public bool SessionLocked => session != null && session.Locked;
  public int ActiveCameraIndex { get { return Array.IndexOf(cameras,current); } }
  public void InspectCamera(int index){autoCamera=false;SetCamera(index);}
  public void Initialize(){if(cameras==null||cameras.Length==0)return;SetCamera(0);lionOrigin=GameObject.Find("LION03").transform.position;day02=FindFirstObjectByType<Day02ArtDriver>()!=null;var blades=new List<Transform>();foreach(var t in FindObjectsByType<Transform>(FindObjectsSortMode.None))if(t.name.StartsWith("WIND01_Blade"))blades.Add(t);legacyWind=blades.ToArray();}

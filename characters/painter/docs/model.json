@@ -1,0 +1,175 @@
+{
+  "id": "CHR_PAINTER",
+  "revision": 2,
+  "height": 1.902,
+  "headHeight": 0.26,
+  "headsTall": 7.3,
+  "shoulderHeight": 1.49,
+  "hipHeight": 0.94,
+  "kneeHeight": 0.535,
+  "ankleHeight": 0.13,
+  "trianglesIncludingContour": 5196,
+  "meshObjects": 45,
+  "materials": {
+    "robe": "#B9604D",
+    "ivory": "#F3E3C3",
+    "trousers": "#67677F",
+    "boots": "#45465A",
+    "face": "#A77964",
+    "strap": "#55556B",
+    "bag": "#A08A71",
+    "bamboo": "#C49B66",
+    "ink": "#363545",
+    "bristles": "#514550"
+  },
+  "pivots": [
+    "Painter_Pelvis",
+    "Painter_Body",
+    "Painter_Head",
+    "Painter_Arm_L",
+    "Painter_Arm_R",
+    "Painter_Elbow_L",
+    "Painter_Elbow_R",
+    "Painter_Wrist_R",
+    "Painter_Leg_L",
+    "Painter_Leg_R",
+    "Painter_Knee_L",
+    "Painter_Knee_R",
+    "Painter_Foot_L",
+    "Painter_Foot_R",
+    "Painter_Scarf",
+    "Painter_Bag"
+  ],
+  "hierarchy": {
+    "Painter_Pelvis": {
+      "parent": null,
+      "positionBlender": [
+        0,
+        0,
+        0.94
+      ]
+    },
+    "Painter_Body": {
+      "parent": "Painter_Pelvis",
+      "positionBlender": [
+        0,
+        0,
+        1.2
+      ]
+    },
+    "Painter_Head": {
+      "parent": "Painter_Body",
+      "positionBlender": [
+        0,
+        0,
+        1.61
+      ]
+    },
+    "Painter_Arm_L": {
+      "parent": "Painter_Body",
+      "positionBlender": [
+        -0.225,
+        0,
+        1.49
+      ]
+    },
+    "Painter_Arm_R": {
+      "parent": "Painter_Body",
+      "positionBlender": [
+        0.225,
+        0,
+        1.49
+      ]
+    },
+    "Painter_Elbow_L": {
+      "parent": "Painter_Arm_L",
+      "positionBlender": [
+        -0.267,
+        0.005,
+        1.25
+      ]
+    },
+    "Painter_Elbow_R": {
+      "parent": "Painter_Arm_R",
+      "positionBlender": [
+        0.267,
+        0.005,
+        1.25
+      ]
+    },
+    "Painter_Wrist_R": {
+      "parent": "Painter_Elbow_R",
+      "positionBlender": [
+        0.305,
+        0.025,
+        1.035
+      ]
+    },
+    "Painter_Leg_L": {
+      "parent": "Painter_Pelvis",
+      "positionBlender": [
+        -0.12,
+        0,
+        0.94
+      ]
+    },
+    "Painter_Leg_R": {
+      "parent": "Painter_Pelvis",
+      "positionBlender": [
+        0.12,
+        0,
+        0.94
+      ]
+    },
+    "Painter_Knee_L": {
+      "parent": "Painter_Leg_L",
+      "positionBlender": [
+        -0.12,
+        0,
+        0.535
+      ]
+    },
+    "Painter_Knee_R": {
+      "parent": "Painter_Leg_R",
+      "positionBlender": [
+        0.12,
+        0,
+        0.535
+      ]
+    },
+    "Painter_Foot_L": {
+      "parent": "Painter_Knee_L",
+      "positionBlender": [
+        -0.12,
+        0,
+        0.13
+      ]
+    },
+    "Painter_Foot_R": {
+      "parent": "Painter_Knee_R",
+      "positionBlender": [
+        0.12,
+        0,
+        0.13
+      ]
+    },
+    "Painter_Scarf": {
+      "parent": "Painter_Head",
+      "positionBlender": [
+        0,
+        -0.08,
+        1.72
+      ]
+    },
+    "Painter_Bag": {
+      "parent": "Painter_Body",
+      "positionBlender": [
+        0.27,
+        0.09,
+        0.96
+      ]
+    }
+  },
+  "animation": "Hierarchical 16-joint gait with two-link leg IK, elbow flex, foot roll, pelvis weight shift and soft cloth deformation",
+  "collision": "Visual only; existing controller and puzzles unchanged."
+}

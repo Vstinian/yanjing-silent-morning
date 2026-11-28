@@ -26,8 +26,8 @@ vec3 flatSurface(vec3 base,vec3 N,vec3 w){
 }`;
 window.YANJING_VISUAL_STYLE={
  lightUniforms,
- fragment:`precision highp float;uniform vec3 uColor;uniform float uInk,uWhite,uTintFloor;varying vec3 normal,world;`+lightUniforms+`
- void main(){vec3 base=uWhite>.5&&uInk<.5?vec3(.78,.80,.82):uColor;
+ fragment:`precision highp float;uniform vec3 uColor;uniform float uInk,uWhite,uTintFloor,uGarmentClip;uniform vec4 uHemPlane;varying vec3 normal,world;`+lightUniforms+`
+ void main(){if(uGarmentClip>.5&&dot(uHemPlane,vec4(world,1.))>0.)discard;vec3 base=uWhite>.5&&uInk<.5?vec3(.78,.80,.82):uColor;
  if(uInk>.5){gl_FragColor=vec4(base,1.);return;}
  vec3 color=flatSurface(base,normal,world);
  if(uTintFloor>0.){float brightness=dot(color,vec3(.299,.587,.114))/max(.001,dot(base,vec3(.299,.587,.114)));color=base*max(uTintFloor,min(1.,brightness));}
