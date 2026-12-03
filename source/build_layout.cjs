@@ -62,3 +62,4 @@ const paths={wind:'M 73,31 C 51,7 13,25 21,55 C 29,85 82,81 82,49 C 82,25 47,24 
 for(const[id,d]of Object.entries(paths))fs.writeFileSync(path.join(root,'symbols',`SYM_${id}.svg`),`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="${d}" fill="none" stroke="#293747" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
 fs.writeFileSync(path.join(root,'source/symbol_paths.json'),JSON.stringify(paths));
 console.log(`${objects.length} objects, ${cameras.length} cameras, 3 original symbols`);
+if(fs.existsSync(path.join(root,'art_v6/scene_placements.json')))require('./build_gate_collision.cjs');

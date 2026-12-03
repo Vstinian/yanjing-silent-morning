@@ -1,6 +1,8 @@
 # 神笔绘燕京：无声之晨
 
-统一发布版本：**2026-11-28-unified-v6-day3-painter-r2**。`main` 是唯一的开发基准，原 `codex/art-v5-painted-city` 分支同步为相同版本。此版本同时包含 V6 场景美术、Day 3 玩法和第二版人物；新 clone 直接使用 `main`，无需再切换旧美术分支。
+Windows 1.0.1 修复 2：已修复人物网格下沉、待机弹动、灰色提示框，以及画圈后立即打开手札未记录的问题。验证记录见 `docs/windows-fix/`。网页和 Windows 均已修复城门碰撞，详见 `docs/gate-fix/`。
+
+统一发布版本：**2026-12-03-gate-collision-fix3**。`main` 是唯一的开发基准，原 `codex/art-v5-painted-city` 分支同步为相同版本。此版本同时包含 V6 场景美术、Day 3 玩法和第二版人物；新 clone 直接使用 `main`，无需再切换旧美术分支。
 
 已构建的试玩包见 [releases/README.md](releases/README.md)，版本、源码校验值与包校验值见 [docs/current_release.json](docs/current_release.json)。运行包请完整解压，避免与旧版本的 DLL 或 Data 文件夹混用。
 
@@ -39,3 +41,5 @@ Day 3 的符号取自项目既有路径，对象小图来自 Day 2 模型渲染�
 P进入落笔，仅用左键绘制；P/Esc收笔，WASD移动。地面高度、道路、碰撞、机关与通关流程保留。
 
 V6继续依赖ArtV4的建筑与机关模型及ArtV5的后景控制器，请保留旧资源目录。当前接入代码包含真实投影与新版山体GLB替换，不以整张概念图覆盖游戏交互。
+
+2026-12-03：城门碰撞修复。根据实际模型补齐门墩及开/关门扇阻挡，门洞可正常通行。两个试玩压缩包与本地运行目录均已更新。

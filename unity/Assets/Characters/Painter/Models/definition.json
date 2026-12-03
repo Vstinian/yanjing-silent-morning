@@ -1,0 +1,149 @@
+{
+  "height": 1.902,
+  "joints": [
+    {
+      "name": "Painter_Pelvis",
+      "parent": "",
+      "position": [
+        0,
+        0.94,
+        0
+      ]
+    },
+    {
+      "name": "Painter_Body",
+      "parent": "Painter_Pelvis",
+      "position": [
+        0,
+        1.2,
+        0
+      ]
+    },
+    {
+      "name": "Painter_Head",
+      "parent": "Painter_Body",
+      "position": [
+        0,
+        1.61,
+        0
+      ]
+    },
+    {
+      "name": "Painter_Arm_L",
+      "parent": "Painter_Body",
+      "position": [
+        -0.225,
+        1.49,
+        0
+      ]
+    },
+    {
+      "name": "Painter_Arm_R",
+      "parent": "Painter_Body",
+      "position": [
+        0.225,
+        1.49,
+        0
+      ]
+    },
+    {
+      "name": "Painter_Elbow_L",
+      "parent": "Painter_Arm_L",
+      "position": [
+        -0.267,
+        1.25,
+        0.005
+      ]
+    },
+    {
+      "name": "Painter_Elbow_R",
+      "parent": "Painter_Arm_R",
+      "position": [
+        0.267,
+        1.25,
+        0.005
+      ]
+    },
+    {
+      "name": "Painter_Wrist_R",
+      "parent": "Painter_Elbow_R",
+      "position": [
+        0.305,
+        1.035,
+        0.025
+      ]
+    },
+    {
+      "name": "Painter_Leg_L",
+      "parent": "Painter_Pelvis",
+      "position": [
+        -0.12,
+        0.94,
+        0
+      ]
+    },
+    {
+      "name": "Painter_Leg_R",
+      "parent": "Painter_Pelvis",
+      "position": [
+        0.12,
+        0.94,
+        0
+      ]
+    },
+    {
+      "name": "Painter_Knee_L",
+      "parent": "Painter_Leg_L",
+      "position": [
+        -0.12,
+        0.535,
+        0
+      ]
+    },
+    {
+      "name": "Painter_Knee_R",
+      "parent": "Painter_Leg_R",
+      "position": [
+        0.12,
+        0.535,
+        0
+      ]
+    },
+    {
+      "name": "Painter_Foot_L",
+      "parent": "Painter_Knee_L",
+      "position": [
+        -0.12,
+        0.13,
+        0
+      ]
+    },
+    {
+      "name": "Painter_Foot_R",
+      "parent": "Painter_Knee_R",
+      "position": [
+        0.12,
+        0.13,
+        0
+      ]
+    },
+    {
+      "name": "Painter_Scarf",
+      "parent": "Painter_Head",
+      "position": [
+        0,
+        1.72,
+        -0.08
+      ]
+    },
+    {
+      "name": "Painter_Bag",
+      "parent": "Painter_Body",
+      "position": [
+        0.27,
+        0.96,
+        0.09
+      ]
+    }
+  ]
+}

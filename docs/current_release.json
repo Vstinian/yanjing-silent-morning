@@ -1,77 +1,107 @@
 {
-    "version":  "2026-11-28-unified-v6-day3-painter-r2",
-    "canonicalBranch":  "main",
-    "synchronizedBranch":  "codex/art-v5-painted-city",
-    "baseCommit":  "301576720ed46ed21c6721282ff7c7162f2194e5",
-    "components":  {
-                       "art":  "V6 flat city and connected backgrounds",
-                       "gameplay":  "Day 3 title, journal, hints, pause, audio and puzzle fixes",
-                       "characterRevision":  2
-                   },
-    "entryPoints":  {
-                        "web":  "preview.html",
-                        "modelViewer":  "characters/painter/index.html",
-                        "unity":  "unity/Assets/Scenes/ArtV6_Yanjing.unity"
-                    },
-    "sourceChecksums":  {
-                            "preview.html":  "d1872e9f476e8f1f2c0642c254feaeaa45599fd6ebf26c6c2d324962564e7f87",
-                            "source/preview.js":  "6a34c10f4e839e126abbac77317f9126a9175bd2147b7908732a7c0ebb69abaf",
-                            "source/day3.js":  "20a1fecbdd88e786b6a7fc71d394b3a6dc3274cbc9986ffb11008e712fa97975",
-                            "source/art_models.js":  "049fc93165d9d2a0364ee38a612feb6e7822ac977ba5a78854f525938f858904",
-                            "source/visual_style.js":  "70a723f49ad0d73a33c5469ed183112447f32fce115aac715be83d0808ae74fd",
-                            "characters/painter/assets.js":  "7f5c4c8ce417488473f1d3a9ceda6599d49c1164dbfdf2a43549ea01892189ee",
-                            "characters/painter/runtime.js":  "855be38336f5a611129a6d483b52b9c549811dd52a365011e182f4daabf2178a",
-                            "characters/painter/models/CHR_PAINTER.glb":  "e46b47ff304a8b24432981ab8d119fcc586bf0248f3ae04bb27666ddc2c1e384",
-                            "unity/Assets/Scenes/ArtV6_Yanjing.unity":  "190c9ac60aec6c8a656d661a6d88b85c0617d237d8164dc444bb483761a151b0",
-                            "unity/Assets/Characters/Painter/PainterAvatar.cs":  "ee57e6a5ea3208ade270a07267b9fa006b9856771c63ccbd232954156dfb1b8f",
-                            "unity/Assets/Editor/PainterInstaller.cs":  "6673c437fadb87841599033fe1bd18afe18c97c16a61f3cd88b1ad5d80909410",
-                            "unity/Assets/ArtV6/Shaders/ArtV6Surface.shader":  "38357e14153433d9ee79516410575b6532ff178a75886997fe6a2da9db0a9357"
-                        },
-    "packages":  [
-                     {
-                         "path":  "releases/Yanjing-Unified-Web-20261128.zip",
-                         "bytes":  9748807,
-                         "sha256":  "b465d9c7634bf4a18d09f4ff85ae356baa8b71678a3d89caa8abd1086d4fc1cf"
-                     },
-                     {
-                         "path":  "releases/Yanjing-Unified-Windows-20261128.zip",
-                         "bytes":  52558893,
-                         "sha256":  "f0b1ec2db7bacb1254c071af9e9fd6ec20af326e7fc367fa7d7ef0bfaf6c20ad"
-                     }
-                 ],
-    "validation":  {
-                       "date":  "2026-11-27T13:22:21.617Z",
-                       "base":  "3015767",
-                       "character":  "CHR_PAINTER",
-                       "revision":  2,
-                       "buildPassed":  true,
-                       "runtimePassed":  true,
-                       "gaitChecks":  5,
-                       "inputChecks":  31,
-                       "modelChecks":  11,
-                       "browserCharacterChecks":  11,
-                       "browserGameplayChecks":  10,
-                       "offlineChecks":  12,
-                       "nativeChecks":  [
-                                            "FBX loaded with sixteen hierarchical joints",
-                                            "Readable cloth geometry",
-                                            "Placeholder hidden",
-                                            "Existing collision unchanged",
-                                            "Walk and turn follow actual movement",
-                                            "Actual knee flexion",
-                                            "Stops return to idle",
-                                            "Brush tip moves up and forward",
-                                            "Face matches movement direction",
-                                            "V6 scenery and complete puzzle flow pass"
-                                        ],
-                       "files":  {
-                                     "source":  "characters/painter/source/CHR_PAINTER.blend",
-                                     "glb":  "characters/painter/models/CHR_PAINTER.glb",
-                                     "fbx":  "characters/painter/models/CHR_PAINTER.fbx",
-                                     "scene":  "unity/Assets/Scenes/ArtV6_Yanjing.unity"
-                                 },
-                       "animation":  "Hierarchical 16-joint gait, two-link leg IK, foot roll, elbow flex and cloth deformation; no skinned skeleton",
-                       "gitPush":  false
-                   },
-    "sourceChecksumFormat":  "SHA256 of Git blob bytes; text normalized to LF by .gitattributes"
+  "version": "2026-12-03-gate-collision-fix3",
+  "canonicalBranch": "main",
+  "synchronizedBranch": "codex/art-v5-painted-city",
+  "baseCommit": "d3b679f08167fbe559dc11f6b9548315d2d76362",
+  "components": {
+    "art": "V6 flat city and connected backgrounds",
+    "gameplay": "Day 3 title, journal, hints, pause, audio and puzzle fixes",
+    "characterRevision": 2
+  },
+  "entryPoints": {
+    "web": "preview.html",
+    "modelViewer": "characters/painter/index.html",
+    "unity": "unity/Assets/Scenes/ArtV6_Yanjing.unity"
+  },
+  "sourceChecksums": {
+    "preview.html": "d1872e9f476e8f1f2c0642c254feaeaa45599fd6ebf26c6c2d324962564e7f87",
+    "source/preview.js": "97777aa4bccd3a904999d4aaab0da5374f949f229f3d7580dce06cac60c55cf9",
+    "source/day3.js": "20a1fecbdd88e786b6a7fc71d394b3a6dc3274cbc9986ffb11008e712fa97975",
+    "source/art_models.js": "049fc93165d9d2a0364ee38a612feb6e7822ac977ba5a78854f525938f858904",
+    "source/visual_style.js": "70a723f49ad0d73a33c5469ed183112447f32fce115aac715be83d0808ae74fd",
+    "characters/painter/assets.js": "7f5c4c8ce417488473f1d3a9ceda6599d49c1164dbfdf2a43549ea01892189ee",
+    "characters/painter/runtime.js": "855be38336f5a611129a6d483b52b9c549811dd52a365011e182f4daabf2178a",
+    "characters/painter/models/CHR_PAINTER.glb": "e46b47ff304a8b24432981ab8d119fcc586bf0248f3ae04bb27666ddc2c1e384",
+    "unity/Assets/Scenes/ArtV6_Yanjing.unity": "d0fa7ea0c34722624e5a7f582427fa11a153bf20255d09a022cf3ebb1359df04",
+    "unity/Assets/Characters/Painter/PainterAvatar.cs": "8ccf0a302d1d97dc4ef848bc6ebed26b7434141047970acf9632a75f65a530f1",
+    "unity/Assets/Editor/PainterInstaller.cs": "24f9da648ba1f50dc3b9378d5492e883c5718b2f1ad6b6a3a739f2494f2d9697",
+    "unity/Assets/ArtV6/Shaders/ArtV6Surface.shader": "38357e14153433d9ee79516410575b6532ff178a75886997fe6a2da9db0a9357",
+    "unity/Assets/ArtDay01/Day01Controller.cs": "dae3b873330bb51adb2be5b94c6cafbb4f24dbde3dabed5ad9c2c9316f3d7826",
+    "unity/Assets/ArtDay01/Day3Session.cs": "c7e56f2bfb206c80131fcc1b955f0638a3774f2654276d1d6c1aa7d758f0548c",
+    "unity/Assets/Editor/BuildArtV6.cs": "02136be1dd8e498063a0e7ae2aa4be9763f722a7091e7ab04bbcf654455092af",
+    "source/layout.json": "a6697347f873b897be0aa254d9ba300e01ab003bbf8d6a4ea63401c6029e2603",
+    "source/layout.js": "af5c243df0f34c52f5bc43df4807b2b15b96e0f7b38eb008a7b8dc2038515cd1",
+    "source/build_gate_collision.cjs": "541a1871503c83cf3d53001326abb1af67ce3cba84a8a30c52d9235c64217f80",
+    "unity/Assets/ArtDay02/Scripts/Day02ArtDriver.cs": "a02669f72a240ccf3d88b0a3818e0f12c4928608d67a1cc9caecb34daa7a1e9c",
+    "unity/Assets/Characters/Painter/PlanarPlayerMotor.cs": "9619077c21d512b1ec1a4a6c50093b77938b37dc478f2836af677fb7fc49823d"
+  },
+  "packages": [
+    {
+      "path": "releases/Yanjing-Unified-Windows-20261128.zip",
+      "bytes": 52331890,
+      "sha256": "1079a8b8685ad235f9985406ce18ff92db2cd820ae29748d7ab740a5d7a05a02"
+    },
+    {
+      "path": "releases/Yanjing-Unified-Web-20261128.zip",
+      "bytes": 9748630,
+      "sha256": "d0401d240000e48fc6f5a31633a42e886f4a4ed89179bc9118acb3ddce3fa1bf"
+    }
+  ],
+  "validation": {
+    "date": "2026-11-27T13:22:21.617Z",
+    "base": "3015767",
+    "character": "CHR_PAINTER",
+    "revision": 2,
+    "buildPassed": true,
+    "runtimePassed": true,
+    "gaitChecks": 5,
+    "inputChecks": 31,
+    "modelChecks": 11,
+    "browserCharacterChecks": 11,
+    "browserGameplayChecks": 10,
+    "offlineChecks": 12,
+    "nativeChecks": [
+      "FBX loaded with sixteen hierarchical joints",
+      "Readable cloth geometry",
+      "Placeholder hidden",
+      "Existing collision unchanged",
+      "Walk and turn follow actual movement",
+      "Actual knee flexion",
+      "Stops return to idle",
+      "Brush tip moves up and forward",
+      "Face matches movement direction",
+      "V6 scenery and complete puzzle flow pass"
+    ],
+    "files": {
+      "source": "characters/painter/source/CHR_PAINTER.blend",
+      "glb": "characters/painter/models/CHR_PAINTER.glb",
+      "fbx": "characters/painter/models/CHR_PAINTER.fbx",
+      "scene": "unity/Assets/Scenes/ArtV6_Yanjing.unity"
+    },
+    "animation": "Hierarchical 16-joint gait, two-link leg IK, foot roll, elbow flex and cloth deformation; no skinned skeleton",
+    "gitPush": false
+  },
+  "sourceChecksumFormat": "SHA256 of Git blob bytes; text normalized to LF by .gitattributes",
+  "windowsFix": {
+    "passed": 7049,
+    "navigationCases": 1694,
+    "maxRootHeightError": 0,
+    "idlePelvisDrift": 0,
+    "paperColor": "#FFF6E7",
+    "frameRates": [
+      30,
+      60,
+      144
+    ],
+    "journalImmediateCirclePassed": true,
+    "gateCollisionPassed": true
+  },
+  "gateCollision": {
+    "passed": true,
+    "modelDerivedSolids": 14,
+    "clearance": 0.42,
+    "nativeLeafBoundsVerified": true,
+    "frontRearLateralDiagonalMovement": true,
+    "openClosedPassage": true
+  }
 }

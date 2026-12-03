@@ -25,8 +25,10 @@ public class Day02ArtDriver : MonoBehaviour {
   Rotate(windRotor,Vector3.forward,logic.windAwake?time*60:0);Rotate(windFlag,Vector3.up,logic.windAwake?Mathf.Sin(time*2)*4:0);
   float age=bellStart<0?100:time-bellStart;Rotate(bellPivot,Vector3.right,age<5?Mathf.Sin(age*6)*8*Mathf.Exp(-age*.6f):0);
   float endAge=towerStart<0?100:time-towerStart;Rotate(towerBell,Vector3.right,endAge<6?Mathf.Sin(endAge*4)*6*Mathf.Exp(-endAge*.5f):0);
-  for(int i=0;i<alwaysOpenHinges.Length;i++)Rotate(alwaysOpenHinges[i],Vector3.up,i%2==0?-90:90);
-  for(int i=0;i<courtHinges.Length;i++)Rotate(courtHinges[i],Vector3.up,logic.windAwake&&logic.bellAwake?(i%2==0?-90:90):0);
+  // FBX local handedness is reflected relative to the GLB; world yaw has the
+  // opposite sign so the native open leaves occupy the same geometry/solids.
+  for(int i=0;i<alwaysOpenHinges.Length;i++)Rotate(alwaysOpenHinges[i],Vector3.up,i%2==0?90:-90);
+  for(int i=0;i<courtHinges.Length;i++)Rotate(courtHinges[i],Vector3.up,logic.windAwake&&logic.bellAwake?(i%2==0?90:-90):0);
   if(cameraCutaways!=null&&cameraCutaways.Length>0){foreach(var c in cameraCutaways)if(c.visual)c.visual.SetActive((c.visibleMask&(1<<logic.ActiveCameraIndex))!=0);}
   else foreach(var o in finalCameraCutaway)if(o)o.SetActive(logic.ActiveCameraIndex!=2);
   if(cubLogical&&logic.ActiveCameraIndex==1){cubClock+=dt;float phase=cubClock%12;float x=phase<4?phase/4*4.1f:phase<7?4.1f:phase<11?4.1f*(11-phase)/4:0;cubLogical.position=cubOrigin+Vector3.right*x;}

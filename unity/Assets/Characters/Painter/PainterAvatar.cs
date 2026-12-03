@@ -31,11 +31,8 @@ public class PainterAvatar : MonoBehaviour {
   last=logic.player.position;ready=joints.Count==16;transform.rotation=Quaternion.Euler(0,yaw,0);
  }
  void Pose(string name,float x=0,float roll=0,float lift=0,float shift=0,float twist=0){
-  var t=joints[name];var parent=t.parent;var restWorld=parent.rotation*rotation[name];
-  t.rotation=Quaternion.AngleAxis(-x*Mathf.Rad2Deg,parent.TransformDirection(axisX[name]))*
-   Quaternion.AngleAxis(-twist*Mathf.Rad2Deg,parent.TransformDirection(axisY[name]))*
-   Quaternion.AngleAxis(roll*Mathf.Rad2Deg,parent.TransformDirection(axisZ[name]))*restWorld;
-  t.localPosition=position[name]+axisY[name]*lift+axisX[name]*shift;
+  var t=joints[name];t.localRotation=rotation[name]*Quaternion.AngleAxis(-x*Mathf.Rad2Deg,Vector3.right)*Quaternion.AngleAxis(-twist*Mathf.Rad2Deg,Vector3.up)*Quaternion.AngleAxis(roll*Mathf.Rad2Deg,Vector3.forward);
+  t.localPosition=position[name]+new Vector3(shift,lift,0);
  }
  struct Leg {public float hip,knee,foot;}
  static float Smooth(float t){return t*t*(3-2*t);}

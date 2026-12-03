@@ -1950,5 +1950,248 @@
       ],
       "result": "recall"
     }
+  ],
+  "architectureColliders": [
+    {
+      "id": "SC01_EntryFrame/ArchedDoorLeaf",
+      "gate": "SC01_EntryFrame",
+      "sourceNode": "ArchedDoorLeaf",
+      "condition": "",
+      "padding": 0.42,
+      "pos": [
+        -2.3808,
+        4.05,
+        -1.28125
+      ],
+      "size": [
+        0.1728,
+        7.9,
+        1.8375
+      ]
+    },
+    {
+      "id": "SC01_EntryFrame/ArchedDoorLeaf.001",
+      "gate": "SC01_EntryFrame",
+      "sourceNode": "ArchedDoorLeaf.001",
+      "condition": "",
+      "padding": 0.42,
+      "pos": [
+        2.3808,
+        4.05,
+        -1.28125
+      ],
+      "size": [
+        0.1728,
+        7.9,
+        1.8375
+      ]
+    },
+    {
+      "id": "SC01_EntryFrame/Masonry0",
+      "gate": "SC01_EntryFrame",
+      "sourceNode": "WalkLevelMasonry",
+      "condition": "",
+      "padding": 0.42,
+      "pos": [
+        -3.744,
+        0.22,
+        -1.04875
+      ],
+      "size": [
+        2.784,
+        0.44,
+        2.1675
+      ]
+    },
+    {
+      "id": "SC01_EntryFrame/Masonry1",
+      "gate": "SC01_EntryFrame",
+      "sourceNode": "WalkLevelMasonry",
+      "condition": "",
+      "padding": 0.42,
+      "pos": [
+        3.744,
+        0.22,
+        -1.04875
+      ],
+      "size": [
+        2.784,
+        0.44,
+        2.1675
+      ]
+    },
+    {
+      "id": "SC01_ExitFrame/ArchedDoorLeaf",
+      "gate": "SC01_ExitFrame",
+      "sourceNode": "ArchedDoorLeaf",
+      "condition": "",
+      "padding": 0.42,
+      "pos": [
+        -2.3808,
+        4.05,
+        12.11875
+      ],
+      "size": [
+        0.1728,
+        7.9,
+        1.8375
+      ]
+    },
+    {
+      "id": "SC01_ExitFrame/ArchedDoorLeaf.001",
+      "gate": "SC01_ExitFrame",
+      "sourceNode": "ArchedDoorLeaf.001",
+      "condition": "",
+      "padding": 0.42,
+      "pos": [
+        2.3808,
+        4.05,
+        12.11875
+      ],
+      "size": [
+        0.1728,
+        7.9,
+        1.8375
+      ]
+    },
+    {
+      "id": "SC01_ExitFrame/Masonry0",
+      "gate": "SC01_ExitFrame",
+      "sourceNode": "WalkLevelMasonry",
+      "condition": "",
+      "padding": 0.42,
+      "pos": [
+        -3.744,
+        0.22,
+        12.35125
+      ],
+      "size": [
+        2.784,
+        0.44,
+        2.1675
+      ]
+    },
+    {
+      "id": "SC01_ExitFrame/Masonry1",
+      "gate": "SC01_ExitFrame",
+      "sourceNode": "WalkLevelMasonry",
+      "condition": "",
+      "padding": 0.42,
+      "pos": [
+        3.744,
+        0.22,
+        12.35125
+      ],
+      "size": [
+        2.784,
+        0.44,
+        2.1675
+      ]
+    },
+    {
+      "id": "SC02_ExitGate/ArchedDoorLeaf/courtClosed",
+      "gate": "SC02_ExitGate",
+      "sourceNode": "ArchedDoorLeaf",
+      "condition": "courtClosed",
+      "padding": 0.42,
+      "pos": [
+        -1.176,
+        4.05,
+        32.16
+      ],
+      "size": [
+        2.352,
+        7.9,
+        0.135
+      ]
+    },
+    {
+      "id": "SC02_ExitGate/ArchedDoorLeaf.001/courtClosed",
+      "gate": "SC02_ExitGate",
+      "sourceNode": "ArchedDoorLeaf.001",
+      "condition": "courtClosed",
+      "padding": 0.42,
+      "pos": [
+        1.176,
+        4.05,
+        32.16
+      ],
+      "size": [
+        2.352,
+        7.9,
+        0.135
+      ]
+    },
+    {
+      "id": "SC02_ExitGate/ArchedDoorLeaf/courtOpen",
+      "gate": "SC02_ExitGate",
+      "sourceNode": "ArchedDoorLeaf",
+      "condition": "courtOpen",
+      "padding": 0.42,
+      "pos": [
+        -2.3808,
+        4.05,
+        31.21875
+      ],
+      "size": [
+        0.1728,
+        7.9,
+        1.8375
+      ]
+    },
+    {
+      "id": "SC02_ExitGate/ArchedDoorLeaf.001/courtOpen",
+      "gate": "SC02_ExitGate",
+      "sourceNode": "ArchedDoorLeaf.001",
+      "condition": "courtOpen",
+      "padding": 0.42,
+      "pos": [
+        2.3808,
+        4.05,
+        31.21875
+      ],
+      "size": [
+        0.1728,
+        7.9,
+        1.8375
+      ]
+    },
+    {
+      "id": "SC02_ExitGate/Masonry0",
+      "gate": "SC02_ExitGate",
+      "sourceNode": "WalkLevelMasonry",
+      "condition": "",
+      "padding": 0.42,
+      "pos": [
+        -3.744,
+        0.22,
+        31.45125
+      ],
+      "size": [
+        2.784,
+        0.44,
+        2.1675
+      ]
+    },
+    {
+      "id": "SC02_ExitGate/Masonry1",
+      "gate": "SC02_ExitGate",
+      "sourceNode": "WalkLevelMasonry",
+      "condition": "",
+      "padding": 0.42,
+      "pos": [
+        3.744,
+        0.22,
+        31.45125
+      ],
+      "size": [
+        2.784,
+        0.44,
+        2.1675
+      ]
+    }
+  ],
+  "architectureReplaces": [
+    "GATE02_Door"
   ]
 }
